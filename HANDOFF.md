@@ -111,8 +111,8 @@ HANDOFF.md must not silently override the specifications in the documents above.
 | Phase 1 | Database & Architecture (`TASK-019` – `TASK-058`) | COMPLETED |
 | Phase 2 | Authentication & User Management (`TASK-059` – `TASK-082`) | COMPLETED |
 | Phase 3 | Core UI & Layout (`TASK-083` – `TASK-124`) | COMPLETED |
-| Phase 4 | Wallets & Categories (`TASK-125` – `TASK-154`) | NOT STARTED |
-| Phase 5 | Transactions & Transfers | NOT STARTED |
+| Phase 4 | Wallets & Categories (`TASK-125` – `TASK-149`) | COMPLETED |
+| Phase 5 | Transactions & Transfers (`TASK-150` – `TASK-199`) | NOT STARTED |
 | Phase 6–10 | Dashboard, Budgets, Analytics, Automation, SaaS | NOT STARTED |
 
 ### Status Definitions
@@ -127,11 +127,11 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 ## 5. Active Feature (Next Up)
 
-**Feature ID:** Phase 4 (`TASK-125` – `TASK-154`)
+**Feature ID:** Phase 5 (`TASK-150` – `TASK-199`)
 
-**Feature Name:** Wallets & Categories
+**Feature Name:** Transactions & Transfers
 
-**Development Chat:** Next new chat session (after committing Step 5 & merging `feature/core-ui-layout` into `develop`)
+**Development Chat:** Next new chat session (after committing Step 5 & merging `feature/wallet-management` into `develop`)
 
 **Status:** NOT STARTED
 
@@ -139,30 +139,30 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 ### Objective
 
-Implement full CRUD APIs, Decimal balance calculation service, Zod validations, and shadcn/ui management pages for Wallets and Categories (including the 17 seeded Thai system categories).
+Implement full CRUD APIs & UI for Income/Expense Transactions, Atomic Wallet-to-Wallet Transfers, filtering/search/pagination, idempotency protection, and Transaction Attachments.
 
 ### Scope
 
 **Included:**
-- Wallet Service & API (`GET/POST /api/v1/wallets`, `GET/PATCH/DELETE /api/v1/wallets/[id]`, wallet balance calculation via Decimal)
-- Category Service & API (`GET/POST /api/v1/categories`, `PATCH/DELETE /api/v1/categories/[id]`, system category read-only protection)
-- Wallets UI (`/wallets`) & Categories UI (`/categories`) using shadcn/ui Dialog, Table, Select, Badge, ConfirmationDialog, Toast
+- Transaction Service & API (`GET/POST /api/v1/transactions`, `GET/PATCH/DELETE /api/v1/transactions/[id]`, filtering, pagination, sorting, search, idempotency)
+- Transfer Service & API (`GET/POST /api/v1/transfers`, `GET/DELETE /api/v1/transfers/[id]`, atomic `withTransaction`, same-currency validation)
+- Transactions & Transfers UI (`/transactions`)
+- Transaction Attachments (if S3 storage is configured)
 
 **Not Included:**
-- Transactions & Transfers (Phase 5)
+- Dashboard analytics & charts (Phase 6)
 
 ### Dependencies
 
-- Phase 1 Prisma schema (`wallets`, `categories`) & seeded 17 Thai system categories — **Ready on Neon**
-- Phase 2 Better Auth & `requireSession()` / `assertOwnership()` — **Ready**
-- Phase 3 shadcn/ui component library & Dashboard Layout — **Ready on `feature/core-ui-layout`**
+- Phase 4 Wallets & Categories APIs & balance calculation — **Ready on `feature/wallet-management`**
+- Phase 1–3 Auth, Prisma schema, shadcn/ui layout — **Ready**
 
 ### Acceptance Criteria
 
-- [ ] Users can create, view, update, and archive their own Wallets
-- [ ] Wallet balance uses Decimal arithmetic and ownership checks (`404` on IDOR)
-- [ ] Users can list system + custom Categories and manage their own custom Categories
-- [ ] System categories cannot be edited or deleted by normal users
+- [ ] Users can create, edit, delete, filter, and search Income/Expense transactions
+- [ ] Transfers execute atomically, never count as Income/Expense, and reject cross-user or same-wallet transfers
+- [ ] Wallet balances remain accurate after every mutation (`Decimal` arithmetic)
+- [ ] Duplicate financial requests are prevented
 - [ ] `tsc --noEmit`, `npm run lint`, `npm run test`, and `npm run build` pass
 
 ---
@@ -183,20 +183,22 @@ Implement full CRUD APIs, Decimal balance calculation service, Zod validations, 
 
 - **Phase 2 (Merged into `develop` @ `9e95b7d`):**
   - 4 structured commits covering Better Auth + Neon Prisma UUID config, `proxy.ts` + server session guards, `/api/v1/users/me` + `/preferences` APIs, Auth & Settings UI, and 44 unit tests + live Neon smoke test
-- **Phase 3 (On branch `feature/core-ui-layout`, split into 5 commits):**
-  - Commit 1 (`b876f42`): Installed `next-themes` + 20 official shadcn/ui primitives + `AppProviders` (`ThemeProvider`, `TooltipProvider`, `Toaster`)
-  - Commit 2 (`bd39fa5`): Added shared pattern components (`ConfirmationDialog`, `EmptyState`, `LoadingSkeleton`, `ErrorState`, `PageHeader`)
-  - Commit 3 (`000df2f`): Built responsive Dashboard Layout (`AppSidebar`, `MobileNav` Sheet, `AppHeader`, `AppBreadcrumb`, `UserMenu`, `ThemeToggle`, `(dashboard)/loading.tsx`)
-  - Commit 4: Upgraded Auth & Settings UI to full shadcn/ui (`Select`, `Checkbox`, `Tabs`, `ConfirmationDialog`, `Toast`), polished Landing & Dashboard, added 6 core page shells (`/transactions`, `/wallets`, `/categories`, `/budgets`, `/savings`, `/analytics`) and updated `src/proxy.ts`
-  - Commit 5: Added navigation unit tests (47/47 tests passing), verified production build, and updated `docs/TASKS.md` & `HANDOFF.md`
+- **Phase 3 (Merged into `develop` @ `a4d6ef3`):**
+  - Installed `next-themes` + 20 official shadcn/ui primitives + `AppProviders`, shared pattern components, responsive Dashboard Layout, upgraded Auth & Settings UI, added 6 core page shells, and navigation unit tests
+- **Phase 4 (On branch `feature/wallet-management`, split into 5 commits):**
+  - Commit 1 (`58b784c`): Added `src/constants/finance.ts`, Zod schemas (`wallet.ts`, `category.ts`), and `wallet.service.ts` + `category.service.ts` (Decimal balance calculation, batch `groupBy` avoiding N+1, atomic `isDefault`, IDOR `404`, system category `403`, safe archive/deactivation)
+  - Commit 2 (`5f3db9a`): Implemented 12 REST endpoints across `/api/v1/wallets/*` (`GET/POST`, `[id]`, `balance`, `transactions`) and `/api/v1/categories/*` (`GET/POST`, `[id]`)
+  - Commit 3 (`01979d4`): Built Wallet UI (`WalletOverview`, `WalletCard`, `WalletBalanceDisplay`, `WalletFormDialog`, `WalletDetailView`, shared `FinanceIcon`, `/wallets` & `/wallets/[id]`)
+  - Commit 4 (`4fa7257`): Built Category UI (`CategoryList` with EXPENSE/INCOME tabs & system lock badges, `CategoryFormDialog`, `CategoryIconPicker`, `CategoryColorPicker`, `/categories`)
+  - Commit 5: Added 4 unit test suites (21 new tests, 68/68 total passing), verified production build (22/22 routes), and updated `docs/TASKS.md` & `HANDOFF.md`
 
 ### In Progress
 
-- Awaiting user review of Step 5 commit and approval to merge `feature/core-ui-layout` into `develop`.
+- Awaiting user review of Phase 4 Commit 5 and approval to merge `feature/wallet-management` into `develop`.
 
 ### Not Started
 
-- Phase 4 (Wallets & Categories) onwards.
+- Phase 5 (Transactions & Transfers) onwards.
 
 ### Files Created (Phase 0 & Phase 1)
 
@@ -306,8 +308,8 @@ npm run db:seed
 |---|---|---|
 | TypeScript (`npx tsc --noEmit`) | PASS | 0 errors |
 | ESLint (`npm run lint`) | PASS | 0 errors/warnings |
-| Unit Tests (`npm run test`) | PASS | 8 test files, 47/47 tests passed |
-| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (19/19 routes + Proxy) |
+| Unit Tests (`npm run test`) | PASS | 12 test files, 68/68 tests passed |
+| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (22/22 routes + Proxy) |
 | Prisma Validate & Generate | PASS | Prisma v7.10.1 |
 | Prisma Migrate & Seed (Neon) | PASS | `20261225063716_init` applied; seed verified idempotent (2 runs) |
 | Integration / Live Smoke Test | PASS | Verified `/api/auth/ok`, Sign Up (UUID), `GET/PATCH/DELETE /api/v1/users/me`, `/preferences`, privilege escalation block (`400`), and post-delete rejection (`403`) against Neon |
@@ -335,7 +337,8 @@ Working end-to-end Better Auth authentication (Sign Up, Sign In, Sign Out, Sessi
 | 2026-12-25 | Phase 0 — Project Setup | COMPLETED | Initialized Next.js 16, Tailwind v4, shadcn/ui, Better Auth & Neon Prisma 7 deps, theme tokens, env validation; merged to `develop` (`399247a`) and pushed to `origin`. |
 | 2026-12-25 | Phase 1 — Database & Architecture | COMPLETED | Created 22-table Prisma schema, Neon adapter client, applied initial migration with CHECK constraints, ran idempotent seed, built backend foundation utilities & 27 unit tests; merged into `develop` (`6b28843`). |
 | 2026-12-25 | Phase 2 — Authentication & User Management | COMPLETED | Implemented Better Auth (UUID + Neon Prisma), Next.js 16 `proxy.ts`, server session guards, `/api/v1/users/me` + `/preferences` APIs, Auth & Settings UI, 44 unit tests, and live Neon smoke test; merged into `develop` (`9e95b7d`). |
-| 2026-12-25 | Phase 3 — Core UI & Layout | COMPLETED | Installed 20 shadcn/ui primitives + `next-themes`, built shared pattern components, responsive Dashboard Layout (Sidebar, Sheet MobileNav, Header, Breadcrumb, UserMenu), upgraded Auth/Settings UI to full shadcn/ui, added 6 core page shells, and verified 47 unit tests + production build on `feature/core-ui-layout`. |
+| 2026-12-25 | Phase 3 — Core UI & Layout | COMPLETED | Installed 20 shadcn/ui primitives + `next-themes`, built shared pattern components, responsive Dashboard Layout, upgraded Auth/Settings UI, added 6 core page shells, and merged into `develop` (`a4d6ef3`). |
+| 2026-12-25 | Phase 4 — Wallets & Categories | COMPLETED | Implemented Wallet & Category services (Decimal balance formula, batch `groupBy`, IDOR 404, system category 403, safe archive/deactivation), 12 REST API endpoints, `/wallets`, `/wallets/[id]`, and `/categories` UI, plus 21 new unit tests (68/68 total) and verified production build on `feature/wallet-management`. |
 
 Avoid storing full chat transcripts here.
 
