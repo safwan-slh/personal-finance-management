@@ -97,7 +97,7 @@ export function WalletCard({
             <DropdownMenuSeparator />
             {wallet.isActive ? (
               <DropdownMenuItem
-                className="text-expense focus:text-expense"
+                className="text-destructive focus:text-destructive"
                 onClick={() => onArchive(wallet)}
               >
                 <Archive className="mr-2 size-4" />

@@ -118,7 +118,7 @@ export function SignInForm({
           {...register("email")}
         />
         {errors.email && (
-          <p className="text-xs text-expense">{errors.email.message}</p>
+          <p className="text-xs text-destructive">{errors.email.message}</p>
         )}
       </div>
 
@@ -157,7 +157,7 @@ export function SignInForm({
           </button>
         </div>
         {errors.password && (
-          <p className="text-xs text-expense">{errors.password.message}</p>
+          <p className="text-xs text-destructive">{errors.password.message}</p>
         )}
       </div>
 

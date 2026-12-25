@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Thai } from "next/font/google";
+import { IBM_Plex_Sans_Thai, Inter } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const ibmPlexSansThai = IBM_Plex_Sans_Thai({
   subsets: ["thai", "latin"],
@@ -26,7 +29,7 @@ export default function RootLayout({
     <html
       lang="th"
       suppressHydrationWarning
-      className={`${ibmPlexSansThai.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", ibmPlexSansThai.variable, "font-sans", inter.variable)}
     >
       <body className="min-h-full bg-background font-sans text-foreground flex flex-col">
         <AppProviders>{children}</AppProviders>

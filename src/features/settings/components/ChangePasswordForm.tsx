@@ -83,7 +83,7 @@ export function ChangePasswordForm() {
               {...register("currentPassword")}
             />
             {errors.currentPassword && (
-              <p className="text-xs text-expense">
+              <p className="text-xs text-destructive">
                 {errors.currentPassword.message}
               </p>
             )}
@@ -101,7 +101,7 @@ export function ChangePasswordForm() {
                 {...register("newPassword")}
               />
               {errors.newPassword && (
-                <p className="text-xs text-expense">
+                <p className="text-xs text-destructive">
                   {errors.newPassword.message}
                 </p>
               )}
@@ -118,7 +118,7 @@ export function ChangePasswordForm() {
                 {...register("confirmPassword")}
               />
               {errors.confirmPassword && (
-                <p className="text-xs text-expense">
+                <p className="text-xs text-destructive">
                   {errors.confirmPassword.message}
                 </p>
               )}

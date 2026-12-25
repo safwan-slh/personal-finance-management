@@ -92,7 +92,7 @@ export function SignUpForm() {
           {...register("name")}
         />
         {errors.name && (
-          <p className="text-xs text-expense">{errors.name.message}</p>
+          <p className="text-xs text-destructive">{errors.name.message}</p>
         )}
       </div>
 
@@ -108,7 +108,7 @@ export function SignUpForm() {
           {...register("email")}
         />
         {errors.email && (
-          <p className="text-xs text-expense">{errors.email.message}</p>
+          <p className="text-xs text-destructive">{errors.email.message}</p>
         )}
       </div>
 
@@ -139,7 +139,7 @@ export function SignUpForm() {
           </button>
         </div>
         {errors.password && (
-          <p className="text-xs text-expense">{errors.password.message}</p>
+          <p className="text-xs text-destructive">{errors.password.message}</p>
         )}
       </div>
 
@@ -155,7 +155,7 @@ export function SignUpForm() {
           {...register("confirmPassword")}
         />
         {errors.confirmPassword && (
-          <p className="text-xs text-expense">
+          <p className="text-xs text-destructive">
             {errors.confirmPassword.message}
           </p>
         )}
@@ -182,7 +182,7 @@ export function SignUpForm() {
               </Label>
             </div>
             {errors.acceptTerms && (
-              <p className="text-xs text-expense">
+              <p className="text-xs text-destructive">
                 {errors.acceptTerms.message}
               </p>
             )}

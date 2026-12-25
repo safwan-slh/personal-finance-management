@@ -38,11 +38,11 @@ export function WalletBalanceDisplay({
   }
 
   let toneClass = "text-foreground";
-  if (tone === "income") toneClass = "text-income";
-  else if (tone === "expense") toneClass = "text-expense";
-  else if (tone === "transfer") toneClass = "text-transfer";
+  if (tone === "income") toneClass = "text-emerald-600 dark:text-emerald-400";
+  else if (tone === "expense") toneClass = "text-destructive";
+  else if (tone === "transfer") toneClass = "text-blue-600 dark:text-blue-400";
   else if (tone === "auto") {
-    if (isNegative) toneClass = "text-expense";
+    if (isNegative) toneClass = "text-destructive";
     else if (isPositive) toneClass = "text-foreground";
   }
 
