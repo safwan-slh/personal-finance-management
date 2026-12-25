@@ -1,41 +1,67 @@
-import * as React from "react";
-import { AlertCircle, CheckCircle2, Info } from "lucide-react";
-import { cn } from "@/lib/utils";
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "@/lib/utils"
 
-export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: "default" | "destructive" | "success";
-}
+const alertVariants = cva(
+  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border px-4 py-3 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-current",
+  {
+    variants: {
+      variant: {
+        default: "bg-card text-card-foreground",
+        destructive:
+          "border-expense/30 bg-expense-bg text-expense *:data-[slot=alert-description]:text-expense/90 [&>svg]:text-current",
+        success:
+          "border-income/30 bg-income-bg text-income *:data-[slot=alert-description]:text-income/90 [&>svg]:text-current",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
 
-export function Alert({
+function Alert({
   className,
-  variant = "default",
-  children,
+  variant,
   ...props
-}: AlertProps) {
-  const Icon =
-    variant === "destructive"
-      ? AlertCircle
-      : variant === "success"
-        ? CheckCircle2
-        : Info;
-
+}: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
   return (
     <div
-      role={variant === "destructive" ? "alert" : "status"}
+      data-slot="alert"
+      role="alert"
+      className={cn(alertVariants({ variant }), className)}
+      {...props}
+    />
+  )
+}
+
+function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-title"
       className={cn(
-        "flex items-start gap-2.5 rounded-lg border p-3.5 text-sm",
-        variant === "destructive" &&
-          "border-expense/30 bg-expense-bg text-expense",
-        variant === "success" &&
-          "border-income/30 bg-income-bg text-income",
-        variant === "default" &&
-          "border-border bg-surface-secondary text-foreground",
+        "col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight",
         className
       )}
       {...props}
-    >
-      <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-      <div className="flex-1 leading-relaxed">{children}</div>
-    </div>
-  );
+    />
+  )
 }
+
+function AlertDescription({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-description"
+      className={cn(
+        "col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:leading-relaxed",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Alert, AlertTitle, AlertDescription }

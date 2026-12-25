@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Thai } from "next/font/google";
+import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
 
 const ibmPlexSansThai = IBM_Plex_Sans_Thai({
@@ -18,11 +19,17 @@ export const metadata: Metadata = {
     "ระบบบริหารจัดการการเงินส่วนบุคคล ติดตามรายรับ-รายจ่าย กระเป๋าเงิน งบประมาณ และเป้าหมายการออม",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="th" className={`${ibmPlexSansThai.variable} h-full antialiased`}>
+    <html
+      lang="th"
+      suppressHydrationWarning
+      className={`${ibmPlexSansThai.variable} h-full antialiased`}
+    >
       <body className="min-h-full bg-background font-sans text-foreground flex flex-col">
-        {children}
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

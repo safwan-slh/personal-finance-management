@@ -3,15 +3,17 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { AlertCircle, Eye, EyeOff, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { signInSchema, type SignInInput } from "@/lib/validations/auth";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Alert } from "@/components/ui/alert";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 interface SignInFormProps {
   callbackUrl?: string;
@@ -47,6 +49,7 @@ export function SignInForm({
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<SignInInput>({
@@ -72,6 +75,7 @@ export function SignInForm({
         return;
       }
 
+      toast.success("เข้าสู่ระบบเรียบร้อยแล้ว");
       router.push(safeCallbackUrl);
       router.refresh();
     } catch {
@@ -95,7 +99,12 @@ export function SignInForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-      {serverError && <Alert variant="destructive">{serverError}</Alert>}
+      {serverError && (
+        <Alert variant="destructive">
+          <AlertCircle className="size-4" />
+          <AlertDescription>{serverError}</AlertDescription>
+        </Alert>
+      )}
 
       <div className="space-y-1.5">
         <Label htmlFor="email">อีเมล</Label>
@@ -137,13 +146,13 @@ export function SignInForm({
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={showPassword ? "ซ่อนรหัสผ่าน" : "แสดงรหัสผ่าน"}
           >
             {showPassword ? (
-              <EyeOff className="h-4 w-4" />
+              <EyeOff className="size-4" />
             ) : (
-              <Eye className="h-4 w-4" />
+              <Eye className="size-4" />
             )}
           </button>
         </div>
@@ -152,25 +161,33 @@ export function SignInForm({
         )}
       </div>
 
-      <div className="flex items-center gap-2">
-        <input
-          id="rememberMe"
-          type="checkbox"
-          className="h-4 w-4 rounded border-input accent-primary"
-          disabled={isSubmitting || isSocialLoading}
-          {...register("rememberMe")}
-        />
-        <Label htmlFor="rememberMe" className="font-normal text-muted-foreground">
-          จดจำการเข้าสู่ระบบ
-        </Label>
-      </div>
+      <Controller
+        control={control}
+        name="rememberMe"
+        render={({ field }) => (
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id="rememberMe"
+              checked={Boolean(field.value)}
+              onCheckedChange={(checked) => field.onChange(checked === true)}
+              disabled={isSubmitting || isSocialLoading}
+            />
+            <Label
+              htmlFor="rememberMe"
+              className="cursor-pointer font-normal text-muted-foreground"
+            >
+              จดจำการเข้าสู่ระบบ
+            </Label>
+          </div>
+        )}
+      />
 
       <Button
         type="submit"
         className="w-full"
         disabled={isSubmitting || isSocialLoading}
       >
-        {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+        {isSubmitting && <Loader2 className="mr-2 size-4 animate-spin" />}
         เข้าสู่ระบบ
       </Button>
 
@@ -193,7 +210,7 @@ export function SignInForm({
             onClick={handleGoogleSignIn}
           >
             {isSocialLoading && (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="mr-2 size-4 animate-spin" />
             )}
             เข้าสู่ระบบด้วย Google
           </Button>

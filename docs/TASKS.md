@@ -372,69 +372,69 @@ tests/
 
 ## 6.1 Design System
 
-- [ ] TASK-083 ตั้งค่า Color Tokens
-- [ ] TASK-084 ตั้งค่า Typography
-- [ ] TASK-085 ตั้งค่า Spacing
-- [ ] TASK-086 ตั้งค่า Border Radius
-- [ ] TASK-087 ตั้งค่า Shadow
-- [ ] TASK-088 ตั้งค่า Responsive Breakpoints
-- [ ] TASK-089 ตั้งค่า Dark Mode (หากรวมใน MVP)
+- [x] TASK-083 ตั้งค่า Color Tokens
+- [x] TASK-084 ตั้งค่า Typography
+- [x] TASK-085 ตั้งค่า Spacing
+- [x] TASK-086 ตั้งค่า Border Radius
+- [x] TASK-087 ตั้งค่า Shadow
+- [x] TASK-088 ตั้งค่า Responsive Breakpoints
+- [x] TASK-089 ตั้งค่า Dark Mode (หากรวมใน MVP)
 
 ## 6.2 Shared Components
 
-- [ ] TASK-090 สร้าง Button
-- [ ] TASK-091 สร้าง Input
-- [ ] TASK-092 สร้าง Select
-- [ ] TASK-093 สร้าง Textarea
-- [ ] TASK-094 สร้าง Dialog
-- [ ] TASK-095 สร้าง Dropdown Menu
-- [ ] TASK-096 สร้าง Badge
-- [ ] TASK-097 สร้าง Card
-- [ ] TASK-098 สร้าง Table
-- [ ] TASK-099 สร้าง Tabs
-- [ ] TASK-100 สร้าง Toast
-- [ ] TASK-101 สร้าง Confirmation Dialog
-- [ ] TASK-102 สร้าง Empty State
-- [ ] TASK-103 สร้าง Loading Skeleton
-- [ ] TASK-104 สร้าง Error State
+- [x] TASK-090 สร้าง Button
+- [x] TASK-091 สร้าง Input
+- [x] TASK-092 สร้าง Select
+- [x] TASK-093 สร้าง Textarea
+- [x] TASK-094 สร้าง Dialog
+- [x] TASK-095 สร้าง Dropdown Menu
+- [x] TASK-096 สร้าง Badge
+- [x] TASK-097 สร้าง Card
+- [x] TASK-098 สร้าง Table
+- [x] TASK-099 สร้าง Tabs
+- [x] TASK-100 สร้าง Toast
+- [x] TASK-101 สร้าง Confirmation Dialog
+- [x] TASK-102 สร้าง Empty State
+- [x] TASK-103 สร้าง Loading Skeleton
+- [x] TASK-104 สร้าง Error State
 
 ## 6.3 Application Layout
 
-- [ ] TASK-105 สร้าง Sidebar
-- [ ] TASK-106 สร้าง Header
-- [ ] TASK-107 สร้าง User Menu
-- [ ] TASK-108 สร้าง Mobile Navigation
-- [ ] TASK-109 สร้าง Breadcrumb
-- [ ] TASK-110 สร้าง Main Content Layout
-- [ ] TASK-111 สร้าง Dashboard Layout
-- [ ] TASK-112 สร้าง Auth Layout
+- [x] TASK-105 สร้าง Sidebar
+- [x] TASK-106 สร้าง Header
+- [x] TASK-107 สร้าง User Menu
+- [x] TASK-108 สร้าง Mobile Navigation
+- [x] TASK-109 สร้าง Breadcrumb
+- [x] TASK-110 สร้าง Main Content Layout
+- [x] TASK-111 สร้าง Dashboard Layout
+- [x] TASK-112 สร้าง Auth Layout
 
 ## 6.4 Main Pages
 
-- [ ] TASK-113 สร้าง Landing Page
-- [ ] TASK-114 สร้าง Sign In Page
-- [ ] TASK-115 สร้าง Sign Up Page
-- [ ] TASK-116 สร้าง Forgot Password Page
-- [ ] TASK-117 สร้าง Dashboard Page
-- [ ] TASK-118 สร้าง Transactions Page
-- [ ] TASK-119 สร้าง Wallets Page
-- [ ] TASK-120 สร้าง Categories Page
-- [ ] TASK-121 สร้าง Budgets Page
-- [ ] TASK-122 สร้าง Savings Goals Page
-- [ ] TASK-123 สร้าง Analytics Page
-- [ ] TASK-124 สร้าง Settings Page
+- [x] TASK-113 สร้าง Landing Page
+- [x] TASK-114 สร้าง Sign In Page
+- [x] TASK-115 สร้าง Sign Up Page
+- [x] TASK-116 สร้าง Forgot Password Page
+- [x] TASK-117 สร้าง Dashboard Page
+- [x] TASK-118 สร้าง Transactions Page
+- [x] TASK-119 สร้าง Wallets Page
+- [x] TASK-120 สร้าง Categories Page
+- [x] TASK-121 สร้าง Budgets Page
+- [x] TASK-122 สร้าง Savings Goals Page
+- [x] TASK-123 สร้าง Analytics Page
+- [x] TASK-124 สร้าง Settings Page
 
 ### Acceptance Criteria
 
-- [ ] UI ตรงกับ Design Tokens
-- [ ] Layout รองรับ Desktop
-- [ ] Layout รองรับ Tablet
-- [ ] Layout รองรับ Mobile
-- [ ] Navigation ทำงานถูกต้อง
-- [ ] Shared Components สามารถนำกลับมาใช้ได้
-- [ ] มี Loading, Empty และ Error States
-- [ ] ไม่มี Horizontal Overflow ที่ไม่ตั้งใจ
-- [ ] Keyboard Navigation ใช้งานได้
+- [x] UI ตรงกับ Design Tokens
+- [x] Layout รองรับ Desktop
+- [x] Layout รองรับ Tablet
+- [x] Layout รองรับ Mobile
+- [x] Navigation ทำงานถูกต้อง
+- [x] Shared Components สามารถนำกลับมาใช้ได้
+- [x] มี Loading, Empty และ Error States
+- [x] ไม่มี Horizontal Overflow ที่ไม่ตั้งใจ
+- [x] Keyboard Navigation ใช้งานได้
 
 ---
 

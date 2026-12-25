@@ -5,12 +5,13 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { z } from "zod";
 import type { UserProfileDto } from "@/server/services/user.service";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Alert } from "@/components/ui/alert";
 import {
   Card,
   CardContent,
@@ -45,10 +46,6 @@ export function ProfileSettingsForm({
   initialProfile,
 }: ProfileSettingsFormProps) {
   const router = useRouter();
-  const [status, setStatus] = React.useState<{
-    type: "success" | "error";
-    message: string;
-  } | null>(null);
 
   const {
     register,
@@ -63,7 +60,6 @@ export function ProfileSettingsForm({
   });
 
   async function onSubmit(values: ProfileFormValues) {
-    setStatus(null);
     try {
       const response = await fetch("/api/v1/users/me", {
         method: "PATCH",
@@ -76,66 +72,41 @@ export function ProfileSettingsForm({
       const json = await response.json();
 
       if (!response.ok || !json.success) {
-        setStatus({
-          type: "error",
-          message: json.error?.message || "ไม่สามารถบันทึกข้อมูลโปรไฟล์ได้",
-        });
+        toast.error(json.error?.message || "ไม่สามารถบันทึกข้อมูลโปรไฟล์ได้");
         return;
       }
 
-      setStatus({
-        type: "success",
-        message: "บันทึกข้อมูลโปรไฟล์เรียบร้อยแล้ว",
-      });
+      toast.success("บันทึกข้อมูลโปรไฟล์เรียบร้อยแล้ว");
       router.refresh();
     } catch {
-      setStatus({
-        type: "error",
-        message: "เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง",
-      });
+      toast.error("เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง");
     }
   }
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>ข้อมูลโปรไฟล์</CardTitle>
-        <CardDescription>
-          จัดการชื่อที่แสดงและรูปโปรไฟล์ของคุณ อีเมลและสิทธิ์การใช้งานไม่สามารถแก้ไขได้จากหน้านี้
-        </CardDescription>
+      <CardHeader className="flex flex-row items-start justify-between gap-4">
+        <div className="space-y-1">
+          <CardTitle>ข้อมูลโปรไฟล์</CardTitle>
+          <CardDescription>
+            จัดการชื่อที่แสดงและรูปโปรไฟล์ของคุณ อีเมลและสิทธิ์การใช้งานไม่สามารถแก้ไขได้จากหน้านี้
+          </CardDescription>
+        </div>
+        <Badge variant={initialProfile.role === "ADMIN" ? "default" : "secondary"}>
+          {initialProfile.role === "ADMIN" ? "ผู้ดูแลระบบ" : "สมาชิกทั่วไป"}
+        </Badge>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-          {status && (
-            <Alert
-              variant={status.type === "error" ? "destructive" : "success"}
-            >
-              {status.message}
-            </Alert>
-          )}
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="profile-email">อีเมล</Label>
-              <Input
-                id="profile-email"
-                type="email"
-                value={initialProfile.email}
-                disabled
-                readOnly
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <Label htmlFor="profile-role">ประเภทบัญชี</Label>
-              <Input
-                id="profile-role"
-                type="text"
-                value={initialProfile.role === "ADMIN" ? "ผู้ดูแลระบบ (ADMIN)" : "สมาชิกทั่วไป (USER)"}
-                disabled
-                readOnly
-              />
-            </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="profile-email">อีเมล</Label>
+            <Input
+              id="profile-email"
+              type="email"
+              value={initialProfile.email}
+              disabled
+              readOnly
+            />
           </div>
 
           <div className="space-y-1.5">
@@ -170,7 +141,7 @@ export function ProfileSettingsForm({
           <div className="flex justify-end">
             <Button type="submit" disabled={isSubmitting || !isDirty}>
               {isSubmitting && (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="mr-2 size-4 animate-spin" />
               )}
               บันทึกโปรไฟล์
             </Button>

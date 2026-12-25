@@ -110,8 +110,8 @@ HANDOFF.md must not silently override the specifications in the documents above.
 | Phase 0 | Project Setup (`TASK-001` – `TASK-018`) | COMPLETED |
 | Phase 1 | Database & Architecture (`TASK-019` – `TASK-058`) | COMPLETED |
 | Phase 2 | Authentication & User Management (`TASK-059` – `TASK-082`) | COMPLETED |
-| Phase 3 | Core UI & Layout (`TASK-083` – `TASK-124`) | NOT STARTED |
-| Phase 4 | Wallets & Categories | NOT STARTED |
+| Phase 3 | Core UI & Layout (`TASK-083` – `TASK-124`) | COMPLETED |
+| Phase 4 | Wallets & Categories (`TASK-125` – `TASK-154`) | NOT STARTED |
 | Phase 5 | Transactions & Transfers | NOT STARTED |
 | Phase 6–10 | Dashboard, Budgets, Analytics, Automation, SaaS | NOT STARTED |
 
@@ -127,11 +127,11 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 ## 5. Active Feature (Next Up)
 
-**Feature ID:** Phase 3 (`TASK-083` – `TASK-124`)
+**Feature ID:** Phase 4 (`TASK-125` – `TASK-154`)
 
-**Feature Name:** Core UI & Layout
+**Feature Name:** Wallets & Categories
 
-**Development Chat:** Next new chat session (after merging `feature/authentication` into `develop`)
+**Development Chat:** Next new chat session (after committing Step 5 & merging `feature/core-ui-layout` into `develop`)
 
 **Status:** NOT STARTED
 
@@ -139,29 +139,30 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 ### Objective
 
-Build the complete Design System shared components (`DESIGN.md`), responsive Dashboard Layout (Sidebar, Header, User Menu, Mobile Navigation, Breadcrumbs), and core page shells ready for Phase 4–5 financial modules.
+Implement full CRUD APIs, Decimal balance calculation service, Zod validations, and shadcn/ui management pages for Wallets and Categories (including the 17 seeded Thai system categories).
 
 ### Scope
 
 **Included:**
-- Shared shadcn/ui components (Select, Textarea, Dialog, Dropdown Menu, Badge, Table, Tabs, Toast, Confirmation Dialog, Empty State, Loading Skeleton, Error State)
-- Dashboard Layout (Sidebar, Header, User Menu, Mobile Navigation)
-- Core page shells (Landing, Dashboard, Transactions, Wallets, Categories, Budgets, Savings Goals, Analytics, Settings)
+- Wallet Service & API (`GET/POST /api/v1/wallets`, `GET/PATCH/DELETE /api/v1/wallets/[id]`, wallet balance calculation via Decimal)
+- Category Service & API (`GET/POST /api/v1/categories`, `PATCH/DELETE /api/v1/categories/[id]`, system category read-only protection)
+- Wallets UI (`/wallets`) & Categories UI (`/categories`) using shadcn/ui Dialog, Table, Select, Badge, ConfirmationDialog, Toast
 
 **Not Included:**
-- Wallet/Category/Transaction business logic & APIs (Phase 4–5)
+- Transactions & Transfers (Phase 5)
 
 ### Dependencies
 
-- Phase 0 Design tokens & `IBM Plex Sans Thai` font — **Ready**
-- Phase 2 Authentication, `proxy.ts`, and `(dashboard)/layout.tsx` — **Ready on `feature/authentication`**
+- Phase 1 Prisma schema (`wallets`, `categories`) & seeded 17 Thai system categories — **Ready on Neon**
+- Phase 2 Better Auth & `requireSession()` / `assertOwnership()` — **Ready**
+- Phase 3 shadcn/ui component library & Dashboard Layout — **Ready on `feature/core-ui-layout`**
 
 ### Acceptance Criteria
 
-- [ ] UI matches `DESIGN.md` tokens & responsive breakpoints
-- [ ] Shared components reusable across features
-- [ ] Loading, Empty, and Error states implemented
-- [ ] Keyboard navigation & no unintended horizontal overflow
+- [ ] Users can create, view, update, and archive their own Wallets
+- [ ] Wallet balance uses Decimal arithmetic and ownership checks (`404` on IDOR)
+- [ ] Users can list system + custom Categories and manage their own custom Categories
+- [ ] System categories cannot be edited or deleted by normal users
 - [ ] `tsc --noEmit`, `npm run lint`, `npm run test`, and `npm run build` pass
 
 ---
@@ -180,19 +181,22 @@ Build the complete Design System shared components (`DESIGN.md`), responsive Das
   - Commit `45022c5`: Idempotent `prisma/seed.ts` (3 plans, 17 Thai system categories, 5 app settings) verified with double-run on Neon
   - Commit 3: Backend Foundation (`api-response.ts`, `api-error.ts`, `decimal.ts`, `pagination.ts`, `logger.ts`, `validations/common.ts`, `server/db/transaction.ts`, `server/middleware/auth-guard.ts`), 4 Unit Test suites (27/27 passing), `docs/TASKS.md`, and `HANDOFF.md` — merged into `develop` and pushed to `origin`
 
-- **Phase 2 (On branch `feature/authentication`, split into 4 commits):**
-  - Commit 1: Better Auth server (`src/lib/auth.ts` with `prismaAdapter`, `generateId: "uuid"`, `emailAndPassword`, conditional Google OAuth, `additionalFields` for `role`/`status` with `input: false`, `cookieCache`, `nextCookies()`, `databaseHooks`), client (`src/lib/auth-client.ts`), email helper (`src/lib/email.ts`), route handler (`src/app/api/auth/[...all]/route.ts`), server session (`src/server/auth/session.ts`), and Next.js 16 route proxy (`src/proxy.ts`)
-  - Commit 2: User Profile & Preferences API (`GET/PATCH/DELETE /api/v1/users/me`, `GET/PATCH /api/v1/users/me/preferences`), `src/server/services/user.service.ts`, and Zod schemas (`src/lib/validations/auth.ts`, `src/lib/validations/user.ts`)
-  - Commit 3: Auth & Settings UI (`sign-in`, `sign-up`, `forgot-password`, `reset-password`, `dashboard`, `settings`, `admin`, `page.tsx`) + UI primitives (`input`, `label`, `card`, `alert`)
-  - Commit 4: Unit/security test suites (44/44 total tests passing) + updated `docs/TASKS.md` & `HANDOFF.md`
+- **Phase 2 (Merged into `develop` @ `9e95b7d`):**
+  - 4 structured commits covering Better Auth + Neon Prisma UUID config, `proxy.ts` + server session guards, `/api/v1/users/me` + `/preferences` APIs, Auth & Settings UI, and 44 unit tests + live Neon smoke test
+- **Phase 3 (On branch `feature/core-ui-layout`, split into 5 commits):**
+  - Commit 1 (`b876f42`): Installed `next-themes` + 20 official shadcn/ui primitives + `AppProviders` (`ThemeProvider`, `TooltipProvider`, `Toaster`)
+  - Commit 2 (`bd39fa5`): Added shared pattern components (`ConfirmationDialog`, `EmptyState`, `LoadingSkeleton`, `ErrorState`, `PageHeader`)
+  - Commit 3 (`000df2f`): Built responsive Dashboard Layout (`AppSidebar`, `MobileNav` Sheet, `AppHeader`, `AppBreadcrumb`, `UserMenu`, `ThemeToggle`, `(dashboard)/loading.tsx`)
+  - Commit 4: Upgraded Auth & Settings UI to full shadcn/ui (`Select`, `Checkbox`, `Tabs`, `ConfirmationDialog`, `Toast`), polished Landing & Dashboard, added 6 core page shells (`/transactions`, `/wallets`, `/categories`, `/budgets`, `/savings`, `/analytics`) and updated `src/proxy.ts`
+  - Commit 5: Added navigation unit tests (47/47 tests passing), verified production build, and updated `docs/TASKS.md` & `HANDOFF.md`
 
 ### In Progress
 
-- Awaiting user approval to merge `feature/authentication` into `develop` and push.
+- Awaiting user review of Step 5 commit and approval to merge `feature/core-ui-layout` into `develop`.
 
 ### Not Started
 
-- Phase 3 (Core UI & Layout) onwards.
+- Phase 4 (Wallets & Categories) onwards.
 
 ### Files Created (Phase 0 & Phase 1)
 
@@ -302,8 +306,8 @@ npm run db:seed
 |---|---|---|
 | TypeScript (`npx tsc --noEmit`) | PASS | 0 errors |
 | ESLint (`npm run lint`) | PASS | 0 errors/warnings |
-| Unit Tests (`npm run test`) | PASS | 7 test files, 44/44 tests passed |
-| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (13/13 pages + Proxy) |
+| Unit Tests (`npm run test`) | PASS | 8 test files, 47/47 tests passed |
+| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (19/19 routes + Proxy) |
 | Prisma Validate & Generate | PASS | Prisma v7.10.1 |
 | Prisma Migrate & Seed (Neon) | PASS | `20261225063716_init` applied; seed verified idempotent (2 runs) |
 | Integration / Live Smoke Test | PASS | Verified `/api/auth/ok`, Sign Up (UUID), `GET/PATCH/DELETE /api/v1/users/me`, `/preferences`, privilege escalation block (`400`), and post-delete rejection (`403`) against Neon |
@@ -330,7 +334,8 @@ Working end-to-end Better Auth authentication (Sign Up, Sign In, Sign Out, Sessi
 |---|---|---|---|
 | 2026-12-25 | Phase 0 — Project Setup | COMPLETED | Initialized Next.js 16, Tailwind v4, shadcn/ui, Better Auth & Neon Prisma 7 deps, theme tokens, env validation; merged to `develop` (`399247a`) and pushed to `origin`. |
 | 2026-12-25 | Phase 1 — Database & Architecture | COMPLETED | Created 22-table Prisma schema, Neon adapter client, applied initial migration with CHECK constraints, ran idempotent seed, built backend foundation utilities & 27 unit tests; merged into `develop` (`6b28843`). |
-| 2026-12-25 | Phase 2 — Authentication & User Management | COMPLETED | Implemented Better Auth (UUID + Neon Prisma), Next.js 16 `proxy.ts`, server session guards, `/api/v1/users/me` + `/preferences` APIs, Auth & Settings UI, 44 unit tests, and live Neon smoke test on `feature/authentication` (4 structured commits). |
+| 2026-12-25 | Phase 2 — Authentication & User Management | COMPLETED | Implemented Better Auth (UUID + Neon Prisma), Next.js 16 `proxy.ts`, server session guards, `/api/v1/users/me` + `/preferences` APIs, Auth & Settings UI, 44 unit tests, and live Neon smoke test; merged into `develop` (`9e95b7d`). |
+| 2026-12-25 | Phase 3 — Core UI & Layout | COMPLETED | Installed 20 shadcn/ui primitives + `next-themes`, built shared pattern components, responsive Dashboard Layout (Sidebar, Sheet MobileNav, Header, Breadcrumb, UserMenu), upgraded Auth/Settings UI to full shadcn/ui, added 6 core page shells, and verified 47 unit tests + production build on `feature/core-ui-layout`. |
 
 Avoid storing full chat transcripts here.
 

@@ -8,7 +8,17 @@ const GUEST_ONLY_PATHS = [
   "/reset-password",
 ];
 
-const PROTECTED_PREFIXES = ["/dashboard", "/settings", "/admin"];
+const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/transactions",
+  "/wallets",
+  "/categories",
+  "/budgets",
+  "/savings",
+  "/analytics",
+  "/settings",
+  "/admin",
+];
 
 function isGuestOnlyPath(pathname: string): boolean {
   return GUEST_ONLY_PATHS.some(
@@ -51,6 +61,12 @@ export const config = {
     "/forgot-password/:path*",
     "/reset-password/:path*",
     "/dashboard/:path*",
+    "/transactions/:path*",
+    "/wallets/:path*",
+    "/categories/:path*",
+    "/budgets/:path*",
+    "/savings/:path*",
+    "/analytics/:path*",
     "/settings/:path*",
     "/admin/:path*",
   ],
