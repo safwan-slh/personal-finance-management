@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import {
   forgotPasswordSchema,
@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Alert } from "@/components/ui/alert";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export function ForgotPasswordForm() {
   const [submitted, setSubmitted] = React.useState(false);
@@ -36,7 +36,6 @@ export function ForgotPasswordForm() {
         email: values.email,
         redirectTo,
       });
-      // Always show a generic message to prevent account enumeration
       setSubmitted(true);
     } catch {
       setServerError("เกิดข้อผิดพลาดในการส่งคำขอ กรุณาลองใหม่อีกครั้ง");
@@ -47,8 +46,11 @@ export function ForgotPasswordForm() {
     return (
       <div className="space-y-4">
         <Alert variant="success">
-          หากอีเมลนี้มีบัญชีอยู่ในระบบ เราได้ส่งลิงก์สำหรับตั้งรหัสผ่านใหม่ไปให้แล้ว
-          กรุณาตรวจสอบกล่องจดหมายของคุณ
+          <CheckCircle2 className="size-4" />
+          <AlertDescription>
+            หากอีเมลนี้มีบัญชีอยู่ในระบบ เราได้ส่งลิงก์สำหรับตั้งรหัสผ่านใหม่ไปให้แล้ว
+            กรุณาตรวจสอบกล่องจดหมายของคุณ
+          </AlertDescription>
         </Alert>
         <Link
           href="/sign-in"
@@ -62,7 +64,12 @@ export function ForgotPasswordForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-      {serverError && <Alert variant="destructive">{serverError}</Alert>}
+      {serverError && (
+        <Alert variant="destructive">
+          <AlertCircle className="size-4" />
+          <AlertDescription>{serverError}</AlertDescription>
+        </Alert>
+      )}
 
       <div className="space-y-1.5">
         <Label htmlFor="email">อีเมลที่ใช้สมัครสมาชิก</Label>
@@ -81,7 +88,7 @@ export function ForgotPasswordForm() {
       </div>
 
       <Button type="submit" className="w-full" disabled={isSubmitting}>
-        {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+        {isSubmitting && <Loader2 className="mr-2 size-4 animate-spin" />}
         ส่งลิงก์รีเซ็ตรหัสผ่าน
       </Button>
 

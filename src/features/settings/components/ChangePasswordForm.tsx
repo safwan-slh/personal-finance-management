@@ -4,6 +4,7 @@ import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import {
   changePasswordSchema,
@@ -12,7 +13,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Alert } from "@/components/ui/alert";
 import {
   Card,
   CardContent,
@@ -22,11 +22,6 @@ import {
 } from "@/components/ui/card";
 
 export function ChangePasswordForm() {
-  const [status, setStatus] = React.useState<{
-    type: "success" | "error";
-    message: string;
-  } | null>(null);
-
   const {
     register,
     handleSubmit,
@@ -42,7 +37,6 @@ export function ChangePasswordForm() {
   });
 
   async function onSubmit(values: ChangePasswordInput) {
-    setStatus(null);
     try {
       const { error } = await authClient.changePassword({
         currentPassword: values.currentPassword,
@@ -55,20 +49,16 @@ export function ChangePasswordForm() {
           error.code === "INVALID_PASSWORD"
             ? "รหัสผ่านปัจจุบันไม่ถูกต้อง"
             : "ไม่สามารถเปลี่ยนรหัสผ่านได้ กรุณาลองใหม่อีกครั้ง";
-        setStatus({ type: "error", message });
+        toast.error(message);
         return;
       }
 
       reset();
-      setStatus({
-        type: "success",
-        message: "เปลี่ยนรหัสผ่านเรียบร้อยแล้ว และออกจากระบบอุปกรณ์อื่นทั้งหมดแล้ว",
-      });
+      toast.success(
+        "เปลี่ยนรหัสผ่านเรียบร้อยแล้ว และออกจากระบบอุปกรณ์อื่นทั้งหมดแล้ว"
+      );
     } catch {
-      setStatus({
-        type: "error",
-        message: "เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง",
-      });
+      toast.error("เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง");
     }
   }
 
@@ -82,14 +72,6 @@ export function ChangePasswordForm() {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-          {status && (
-            <Alert
-              variant={status.type === "error" ? "destructive" : "success"}
-            >
-              {status.message}
-            </Alert>
-          )}
-
           <div className="space-y-1.5">
             <Label htmlFor="currentPassword">รหัสผ่านปัจจุบัน</Label>
             <Input
@@ -146,7 +128,7 @@ export function ChangePasswordForm() {
           <div className="flex justify-end">
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting && (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="mr-2 size-4 animate-spin" />
               )}
               อัปเดตรหัสผ่าน
             </Button>

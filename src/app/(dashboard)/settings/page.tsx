@@ -5,6 +5,8 @@ import {
   getUserPreferences,
   getUserProfile,
 } from "@/server/services/user.service";
+import { PageHeader } from "@/components/shared/page-header";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ProfileSettingsForm } from "@/features/settings/components/ProfileSettingsForm";
 import { PreferencesSettingsForm } from "@/features/settings/components/PreferencesSettingsForm";
 import { ChangePasswordForm } from "@/features/settings/components/ChangePasswordForm";
@@ -27,19 +29,31 @@ export default async function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          ตั้งค่าบัญชีและความปลอดภัย
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          จัดการข้อมูลส่วนตัว การตั้งค่าการแสดงผล และความปลอดภัยของบัญชีคุณ
-        </p>
-      </div>
+      <PageHeader
+        title="ตั้งค่าบัญชีและความปลอดภัย"
+        description="จัดการข้อมูลส่วนตัว การตั้งค่าการแสดงผล และความปลอดภัยของบัญชีคุณ"
+      />
 
-      <ProfileSettingsForm initialProfile={profile} />
-      <PreferencesSettingsForm initialPreferences={preferences} />
-      <ChangePasswordForm />
-      <DeleteAccountSection />
+      <Tabs defaultValue="profile" className="space-y-4">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="profile">ข้อมูลโปรไฟล์</TabsTrigger>
+          <TabsTrigger value="preferences">การตั้งค่าบัญชี</TabsTrigger>
+          <TabsTrigger value="security">ความปลอดภัย</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="profile" className="space-y-4">
+          <ProfileSettingsForm initialProfile={profile} />
+        </TabsContent>
+
+        <TabsContent value="preferences" className="space-y-4">
+          <PreferencesSettingsForm initialPreferences={preferences} />
+        </TabsContent>
+
+        <TabsContent value="security" className="space-y-6">
+          <ChangePasswordForm />
+          <DeleteAccountSection />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import {
   resetPasswordSchema,
@@ -14,7 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Alert } from "@/components/ui/alert";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 interface ResetPasswordFormProps {
   token?: string;
@@ -42,7 +42,10 @@ export function ResetPasswordForm({ token = "" }: ResetPasswordFormProps) {
     return (
       <div className="space-y-4">
         <Alert variant="destructive">
-          ลิงก์รีเซ็ตรหัสผ่านไม่ถูกต้องหรือหมดอายุแล้ว กรุณาขอลิงก์ใหม่อีกครั้ง
+          <AlertCircle className="size-4" />
+          <AlertDescription>
+            ลิงก์รีเซ็ตรหัสผ่านไม่ถูกต้องหรือหมดอายุแล้ว กรุณาขอลิงก์ใหม่อีกครั้ง
+          </AlertDescription>
         </Alert>
         <Link
           href="/forgot-password"
@@ -82,7 +85,10 @@ export function ResetPasswordForm({ token = "" }: ResetPasswordFormProps) {
     return (
       <div className="space-y-4">
         <Alert variant="success">
-          ตั้งรหัสผ่านใหม่เรียบร้อยแล้ว กำลังนำคุณไปยังหน้าเข้าสู่ระบบ...
+          <CheckCircle2 className="size-4" />
+          <AlertDescription>
+            ตั้งรหัสผ่านใหม่เรียบร้อยแล้ว กำลังนำคุณไปยังหน้าเข้าสู่ระบบ...
+          </AlertDescription>
         </Alert>
         <Link
           href="/sign-in"
@@ -96,7 +102,12 @@ export function ResetPasswordForm({ token = "" }: ResetPasswordFormProps) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-      {serverError && <Alert variant="destructive">{serverError}</Alert>}
+      {serverError && (
+        <Alert variant="destructive">
+          <AlertCircle className="size-4" />
+          <AlertDescription>{serverError}</AlertDescription>
+        </Alert>
+      )}
       <input type="hidden" {...register("token")} />
 
       <div className="space-y-1.5">
@@ -134,7 +145,7 @@ export function ResetPasswordForm({ token = "" }: ResetPasswordFormProps) {
       </div>
 
       <Button type="submit" className="w-full" disabled={isSubmitting}>
-        {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+        {isSubmitting && <Loader2 className="mr-2 size-4 animate-spin" />}
         บันทึกรหัสผ่านใหม่
       </Button>
     </form>
