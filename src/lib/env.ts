@@ -11,6 +11,14 @@ const serverEnvSchema = z.object({
       (val) => val.startsWith("postgresql://") || val.startsWith("postgres://"),
       "DATABASE_URL must be a valid PostgreSQL connection string"
     ),
+  DIRECT_URL: z
+    .string()
+    .optional()
+    .refine(
+      (val) =>
+        !val || val.startsWith("postgresql://") || val.startsWith("postgres://"),
+      "DIRECT_URL must be a valid PostgreSQL connection string"
+    ),
   BETTER_AUTH_SECRET: z
     .string()
     .min(32, "BETTER_AUTH_SECRET must be at least 32 characters"),

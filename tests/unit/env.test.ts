@@ -33,6 +33,17 @@ describe("Environment Validation", () => {
     ).toThrow(/DATABASE_URL/);
   });
 
+  it("accepts Neon pooled DATABASE_URL and direct DIRECT_URL", () => {
+    const env = validateServerEnv({
+      ...validServerEnv,
+      DATABASE_URL:
+        "postgresql://user:pass@ep-demo-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require",
+      DIRECT_URL:
+        "postgresql://user:pass@ep-demo.ap-southeast-1.aws.neon.tech/neondb?sslmode=require",
+    });
+    expect(env.DIRECT_URL).toContain("neon.tech");
+  });
+
   it("provides sensible defaults for client environment variables", () => {
     const env = validateClientEnv({});
     expect(env.NEXT_PUBLIC_APP_URL).toBe("http://localhost:3000");
