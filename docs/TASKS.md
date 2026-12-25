@@ -448,52 +448,52 @@ tests/
 
 ## 7.1 Wallet API
 
-- [ ] TASK-125 สร้าง GET `/api/v1/wallets`
-- [ ] TASK-126 สร้าง GET `/api/v1/wallets/{id}`
-- [ ] TASK-127 สร้าง POST `/api/v1/wallets`
-- [ ] TASK-128 สร้าง PATCH `/api/v1/wallets/{id}`
-- [ ] TASK-129 สร้าง DELETE `/api/v1/wallets/{id}`
-- [ ] TASK-130 สร้าง GET `/api/v1/wallets/{id}/balance`
-- [ ] TASK-131 สร้าง GET `/api/v1/wallets/{id}/transactions`
+- [x] TASK-125 สร้าง GET `/api/v1/wallets`
+- [x] TASK-126 สร้าง GET `/api/v1/wallets/{id}`
+- [x] TASK-127 สร้าง POST `/api/v1/wallets`
+- [x] TASK-128 สร้าง PATCH `/api/v1/wallets/{id}`
+- [x] TASK-129 สร้าง DELETE `/api/v1/wallets/{id}`
+- [x] TASK-130 สร้าง GET `/api/v1/wallets/{id}/balance`
+- [x] TASK-131 สร้าง GET `/api/v1/wallets/{id}/transactions`
 
 ## 7.2 Wallet UI
 
-- [ ] TASK-132 สร้าง Wallet Overview
-- [ ] TASK-133 สร้าง Wallet Card
-- [ ] TASK-134 สร้าง Add Wallet Dialog
-- [ ] TASK-135 สร้าง Edit Wallet Dialog
-- [ ] TASK-136 สร้าง Wallet Details Page
-- [ ] TASK-137 สร้าง Wallet Balance Display
-- [ ] TASK-138 สร้าง Wallet Archive / Delete Confirmation
+- [x] TASK-132 สร้าง Wallet Overview
+- [x] TASK-133 สร้าง Wallet Card
+- [x] TASK-134 สร้าง Add Wallet Dialog
+- [x] TASK-135 สร้าง Edit Wallet Dialog
+- [x] TASK-136 สร้าง Wallet Details Page
+- [x] TASK-137 สร้าง Wallet Balance Display
+- [x] TASK-138 สร้าง Wallet Archive / Delete Confirmation
 
 ## 7.3 Category API
 
-- [ ] TASK-139 สร้าง GET `/api/v1/categories`
-- [ ] TASK-140 สร้าง GET `/api/v1/categories/{id}`
-- [ ] TASK-141 สร้าง POST `/api/v1/categories`
-- [ ] TASK-142 สร้าง PATCH `/api/v1/categories/{id}`
-- [ ] TASK-143 สร้าง DELETE `/api/v1/categories/{id}`
+- [x] TASK-139 สร้าง GET `/api/v1/categories`
+- [x] TASK-140 สร้าง GET `/api/v1/categories/{id}`
+- [x] TASK-141 สร้าง POST `/api/v1/categories`
+- [x] TASK-142 สร้าง PATCH `/api/v1/categories/{id}`
+- [x] TASK-143 สร้าง DELETE `/api/v1/categories/{id}`
 
 ## 7.4 Category UI
 
-- [ ] TASK-144 สร้าง Category List
-- [ ] TASK-145 สร้าง Add Category Dialog
-- [ ] TASK-146 สร้าง Edit Category Dialog
-- [ ] TASK-147 สร้าง Category Icon Picker
-- [ ] TASK-148 สร้าง Category Color Picker
-- [ ] TASK-149 แยก Income และ Expense Categories
+- [x] TASK-144 สร้าง Category List
+- [x] TASK-145 สร้าง Add Category Dialog
+- [x] TASK-146 สร้าง Edit Category Dialog
+- [x] TASK-147 สร้าง Category Icon Picker
+- [x] TASK-148 สร้าง Category Color Picker
+- [x] TASK-149 แยก Income และ Expense Categories
 
 ### Acceptance Criteria
 
-- [ ] User สร้าง Wallet ได้
-- [ ] User แก้ไข Wallet ได้
-- [ ] User ปิดใช้งาน Wallet ได้
-- [ ] Wallet แสดงยอดคงเหลือถูกต้อง
-- [ ] User สร้าง Category ได้
-- [ ] User แก้ไข Category ได้
-- [ ] Category มีประเภทถูกต้อง
-- [ ] ไม่สามารถเข้าถึง Wallet หรือ Category ของ User คนอื่น
-- [ ] Category ที่ถูกใช้งานแล้วไม่ทำให้ประวัติธุรกรรมเสียหาย
+- [x] User สร้าง Wallet ได้
+- [x] User แก้ไข Wallet ได้
+- [x] User ปิดใช้งาน Wallet ได้
+- [x] Wallet แสดงยอดคงเหลือถูกต้อง
+- [x] User สร้าง Category ได้
+- [x] User แก้ไข Category ได้
+- [x] Category มีประเภทถูกต้อง
+- [x] ไม่สามารถเข้าถึง Wallet หรือ Category ของ User คนอื่น
+- [x] Category ที่ถูกใช้งานแล้วไม่ทำให้ประวัติธุรกรรมเสียหาย
 
 ---
 
