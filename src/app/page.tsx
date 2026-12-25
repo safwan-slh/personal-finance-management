@@ -1,4 +1,10 @@
-export default function HomePage() {
+import Link from "next/link";
+import { resolveCurrentUser } from "@/server/auth/session";
+
+export default async function HomePage() {
+  const user = await resolveCurrentUser().catch(() => null);
+  const isAuthenticated = Boolean(user && user.status === "ACTIVE");
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-16">
       <div className="w-full max-w-2xl space-y-6 rounded-xl border border-border bg-surface p-8 shadow-xs sm:p-10">
@@ -14,6 +20,33 @@ export default function HomePage() {
             และเป้าหมายการออมในที่เดียว
           </p>
         </div>
+
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          {isAuthenticated ? (
+            <Link
+              href="/dashboard"
+              className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+            >
+              เข้าสู่แดชบอร์ด
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/sign-up"
+                className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+              >
+                เริ่มต้นใช้งานฟรี
+              </Link>
+              <Link
+                href="/sign-in"
+                className="inline-flex h-10 items-center justify-center rounded-md border border-border bg-surface px-5 text-sm font-medium text-foreground hover:bg-surface-secondary"
+              >
+                เข้าสู่ระบบ
+              </Link>
+            </>
+          )}
+        </div>
+
         <div className="grid gap-3 pt-2 sm:grid-cols-3">
           <div className="rounded-lg border border-border bg-surface-secondary p-4">
             <p className="text-xs text-muted-foreground">รายรับ</p>
