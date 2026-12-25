@@ -262,6 +262,7 @@ erDiagram
 | description | VARCHAR(255) | NULL | รายละเอียด |
 | note | TEXT | NULL | หมายเหตุ |
 | transaction_date | TIMESTAMPTZ | NOT NULL | วันที่เกิดรายการ |
+| idempotency_key | VARCHAR(128) | NULL, UNIQUE(user_id, idempotency_key) | คีย์ป้องกันการสร้างรายการซ้ำ |
 | created_at | TIMESTAMPTZ | NOT NULL | วันที่สร้าง |
 | updated_at | TIMESTAMPTZ | NOT NULL | วันที่แก้ไข |
 | deleted_at | TIMESTAMPTZ | NULL | วันที่ Soft Delete |
@@ -287,6 +288,7 @@ erDiagram
 | amount | NUMERIC(19,4) | NOT NULL | จำนวนเงิน |
 | description | VARCHAR(255) | NULL | รายละเอียด |
 | transfer_date | TIMESTAMPTZ | NOT NULL | วันที่โอน |
+| idempotency_key | VARCHAR(128) | NULL, UNIQUE(user_id, idempotency_key) | คีย์ป้องกันการโอนเงินซ้ำ |
 | created_at | TIMESTAMPTZ | NOT NULL | วันที่สร้าง |
 | updated_at | TIMESTAMPTZ | NOT NULL | วันที่แก้ไข |
 | deleted_at | TIMESTAMPTZ | NULL | วันที่ Soft Delete |
