@@ -86,7 +86,7 @@
 
 ## 3.1 Initialize Project
 
-- [ ] TASK-001 สร้าง Next.js Project
+- [x] TASK-001 สร้าง Next.js Project
   - ใช้ Next.js App Router
   - ใช้ TypeScript
   - ใช้ Tailwind CSS
@@ -94,7 +94,7 @@
   - ใช้ `src/` directory
   - ใช้ `@/*` import alias
 
-- [ ] TASK-002 ติดตั้ง UI Dependencies
+- [x] TASK-002 ติดตั้ง UI Dependencies
   - shadcn/ui
   - Lucide React
   - Recharts
@@ -102,13 +102,13 @@
   - Zod
   - date-fns
 
-- [ ] TASK-003 ติดตั้ง Backend Dependencies
+- [x] TASK-003 ติดตั้ง Backend Dependencies
   - Prisma ORM
   - Better Auth
   - PostgreSQL Driver
   - Decimal Library หากจำเป็น
 
-- [ ] TASK-004 ติดตั้ง Development Tools
+- [x] TASK-004 ติดตั้ง Development Tools
   - Prettier
   - ESLint
   - TypeScript
@@ -118,11 +118,11 @@
 
 ## 3.2 Environment Configuration
 
-- [ ] TASK-005 สร้าง `.env.example`
-- [ ] TASK-006 ตั้งค่า Database Environment
-- [ ] TASK-007 ตั้งค่า Auth Environment
-- [ ] TASK-008 ตั้งค่า Application Environment
-- [ ] TASK-009 ตั้งค่า Environment Validation
+- [x] TASK-005 สร้าง `.env.example`
+- [x] TASK-006 ตั้งค่า Database Environment
+- [x] TASK-007 ตั้งค่า Auth Environment
+- [x] TASK-008 ตั้งค่า Application Environment
+- [x] TASK-009 ตั้งค่า Environment Validation
 
 ตัวอย่าง:
 
@@ -145,15 +145,15 @@ RESEND_API_KEY=
 
 ## 3.3 Project Structure
 
-- [ ] TASK-010 สร้างโครงสร้าง Folder
-- [ ] TASK-011 ตั้งค่า Global CSS
-- [ ] TASK-012 ตั้งค่า Font
-- [ ] TASK-013 ตั้งค่า Tailwind Theme
-- [ ] TASK-014 ตั้งค่า Path Alias
-- [ ] TASK-015 สร้าง Root Layout
-- [ ] TASK-016 สร้าง Not Found Page
-- [ ] TASK-017 สร้าง Global Error Page
-- [ ] TASK-018 สร้าง Loading UI
+- [x] TASK-010 สร้างโครงสร้าง Folder
+- [x] TASK-011 ตั้งค่า Global CSS
+- [x] TASK-012 ตั้งค่า Font
+- [x] TASK-013 ตั้งค่า Tailwind Theme
+- [x] TASK-014 ตั้งค่า Path Alias
+- [x] TASK-015 สร้าง Root Layout
+- [x] TASK-016 สร้าง Not Found Page
+- [x] TASK-017 สร้าง Global Error Page
+- [x] TASK-018 สร้าง Loading UI
 
 ### Suggested Structure
 
@@ -216,13 +216,13 @@ tests/
 
 ### Acceptance Criteria
 
-- [ ] Project รันด้วย `npm run dev` ได้
-- [ ] TypeScript ไม่มี Error
-- [ ] ESLint ผ่าน
-- [ ] Tailwind CSS ทำงาน
-- [ ] shadcn/ui ทำงาน
-- [ ] Environment Validation ทำงาน
-- [ ] Git Repository พร้อมใช้งาน
+- [x] Project รันด้วย `npm run dev` ได้
+- [x] TypeScript ไม่มี Error
+- [x] ESLint ผ่าน
+- [x] Tailwind CSS ทำงาน
+- [x] shadcn/ui ทำงาน
+- [x] Environment Validation ทำงาน
+- [x] Git Repository พร้อมใช้งาน
 
 ---
 
