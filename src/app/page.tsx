@@ -18,7 +18,7 @@ export default async function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="border-b border-border bg-surface">
+      <header className="border-b border-border bg-card">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
@@ -52,7 +52,7 @@ export default async function HomePage() {
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-14 sm:px-6">
         <div className="mx-auto max-w-3xl space-y-6 text-center">
-          <Badge variant="secondary" className="bg-primary-light text-primary">
+          <Badge variant="secondary" className="bg-accent text-accent-foreground">
             Personal Finance Management SaaS
           </Badge>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -88,12 +88,12 @@ export default async function HomePage() {
                 รายรับประจำเดือน
               </CardTitle>
               <ArrowDownLeft
-                className="size-4 text-income"
+                className="size-4 text-emerald-600 dark:text-emerald-400"
                 aria-hidden="true"
               />
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-bold text-income tabular-nums">
+              <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                 +฿45,000.00
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -108,12 +108,12 @@ export default async function HomePage() {
                 รายจ่ายประจำเดือน
               </CardTitle>
               <ArrowUpRight
-                className="size-4 text-expense"
+                className="size-4 text-destructive"
                 aria-hidden="true"
               />
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-bold text-expense tabular-nums">
+              <p className="text-2xl font-bold text-destructive tabular-nums">
                 -฿18,250.00
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -128,12 +128,12 @@ export default async function HomePage() {
                 โอนระหว่างบัญชี
               </CardTitle>
               <ArrowLeftRight
-                className="size-4 text-transfer"
+                className="size-4 text-blue-600 dark:text-blue-400"
                 aria-hidden="true"
               />
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-bold text-transfer tabular-nums">
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400 tabular-nums">
                 ฿10,000.00
               </p>
               <p className="mt-1 text-xs text-muted-foreground">

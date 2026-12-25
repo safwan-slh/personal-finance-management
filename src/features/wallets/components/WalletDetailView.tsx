@@ -435,12 +435,12 @@ export function WalletDetailView({ walletId }: WalletDetailViewProps) {
                             <div className="flex items-center gap-2">
                               {isIncome ? (
                                 <ArrowDownLeft
-                                  className="size-4 shrink-0 text-income"
+                                  className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400"
                                   aria-label="รายรับ"
                                 />
                               ) : (
                                 <ArrowUpRight
-                                  className="size-4 shrink-0 text-expense"
+                                  className="size-4 shrink-0 text-destructive"
                                   aria-label="รายจ่าย"
                                 />
                               )}

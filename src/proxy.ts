@@ -1,13 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 
-const GUEST_ONLY_PATHS = [
-  "/sign-in",
-  "/sign-up",
-  "/forgot-password",
-  "/reset-password",
-];
-
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/transactions",
@@ -20,12 +13,6 @@ const PROTECTED_PREFIXES = [
   "/admin",
 ];
 
-function isGuestOnlyPath(pathname: string): boolean {
-  return GUEST_ONLY_PATHS.some(
-    (path) => pathname === path || pathname.startsWith(`${path}/`)
-  );
-}
-
 function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
@@ -33,9 +20,10 @@ function isProtectedPath(pathname: string): boolean {
 }
 
 /**
- * Next.js 16 request proxy: performs lightweight cookie-only route redirects.
- * Authoritative session, status, and role verification is enforced in Server
- * Layouts and API Route Handlers.
+ * Next.js 16 request proxy: performs lightweight cookie-only redirect for
+ * unauthenticated visits to protected routes. Authoritative session, status,
+ * role, and guest-only redirects are enforced in Server Layouts and Route
+ * Handlers so stale or expired cookies never trigger a redirect loop.
  */
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -47,19 +35,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(signInUrl);
   }
 
-  if (isGuestOnlyPath(pathname) && hasSessionCookie) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
-  }
-
   return NextResponse.next();
 }
 
 export const config = {
   matcher: [
-    "/sign-in/:path*",
-    "/sign-up/:path*",
-    "/forgot-password/:path*",
-    "/reset-password/:path*",
     "/dashboard/:path*",
     "/transactions/:path*",
     "/wallets/:path*",

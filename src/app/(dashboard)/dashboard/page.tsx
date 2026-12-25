@@ -68,10 +68,10 @@ export default async function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               รายรับเดือนนี้
             </CardTitle>
-            <ArrowDownLeft className="size-4 text-income" aria-hidden="true" />
+            <ArrowDownLeft className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold text-income tabular-nums">
+            <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
               +฿0.00
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -85,10 +85,10 @@ export default async function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               รายจ่ายเดือนนี้
             </CardTitle>
-            <ArrowUpRight className="size-4 text-expense" aria-hidden="true" />
+            <ArrowUpRight className="size-4 text-destructive" aria-hidden="true" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold text-expense tabular-nums">
+            <p className="text-2xl font-bold text-destructive tabular-nums">
               -฿0.00
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -103,7 +103,7 @@ export default async function DashboardPage() {
               กระแสเงินสดสุทธิ
             </CardTitle>
             <ArrowLeftRight
-              className="size-4 text-transfer"
+              className="size-4 text-blue-600 dark:text-blue-400"
               aria-hidden="true"
             />
           </CardHeader>

@@ -84,7 +84,7 @@ export function ResetPasswordForm({ token = "" }: ResetPasswordFormProps) {
   if (success) {
     return (
       <div className="space-y-4">
-        <Alert variant="success">
+        <Alert variant="default">
           <CheckCircle2 className="size-4" />
           <AlertDescription>
             ตั้งรหัสผ่านใหม่เรียบร้อยแล้ว กำลังนำคุณไปยังหน้าเข้าสู่ระบบ...
@@ -122,7 +122,7 @@ export function ResetPasswordForm({ token = "" }: ResetPasswordFormProps) {
           {...register("newPassword")}
         />
         {errors.newPassword && (
-          <p className="text-xs text-expense">{errors.newPassword.message}</p>
+          <p className="text-xs text-destructive">{errors.newPassword.message}</p>
         )}
       </div>
 
@@ -138,7 +138,7 @@ export function ResetPasswordForm({ token = "" }: ResetPasswordFormProps) {
           {...register("confirmPassword")}
         />
         {errors.confirmPassword && (
-          <p className="text-xs text-expense">
+          <p className="text-xs text-destructive">
             {errors.confirmPassword.message}
           </p>
         )}

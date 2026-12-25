@@ -40,8 +40,8 @@ function NavLinkItem({
       className={cn(
         "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         active
-          ? "bg-primary-light text-primary"
-          : "text-muted-foreground hover:bg-surface-secondary hover:text-foreground"
+          ? "bg-sidebar-accent text-sidebar-accent-foreground"
+          : "text-muted-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
       )}
     >
       <Icon className="size-4 shrink-0" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function SidebarNavLinks({ role, onNavigate }: SidebarNavLinksProps) {
 
 export function AppSidebar({ role }: { role: UserRole }) {
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-surface lg:flex">
+    <aside className="hidden w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:flex">
       <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
         <Link
           href="/dashboard"

@@ -51,11 +51,11 @@ export function DeleteAccountSection() {
   }
 
   return (
-    <Card className="border-expense/30">
+    <Card className="border-destructive/30">
       <CardHeader>
-        <div className="flex items-center gap-2 text-expense">
+        <div className="flex items-center gap-2 text-destructive">
           <AlertTriangle className="size-5" aria-hidden="true" />
-          <CardTitle className="text-expense">ปิดบัญชีผู้ใช้งาน</CardTitle>
+          <CardTitle className="text-destructive">ปิดบัญชีผู้ใช้งาน</CardTitle>
         </div>
         <CardDescription>
           เมื่อยืนยันปิดบัญชี ระบบจะยกเลิกการเข้าสู่ระบบทั้งหมดทันที
@@ -65,7 +65,7 @@ export function DeleteAccountSection() {
       <CardContent className="space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="delete-confirmation">
-            พิมพ์คำว่า <span className="font-semibold text-expense">DELETE</span>{" "}
+            พิมพ์คำว่า <span className="font-semibold text-destructive">DELETE</span>{" "}
             เพื่อเปิดใช้งานปุ่มปิดบัญชี
           </Label>
           <Input

@@ -131,7 +131,7 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 **Feature Name:** Transactions & Transfers
 
-**Development Chat:** Next new chat session (after committing Step 5 & merging `feature/wallet-management` into `develop`)
+**Development Chat:** Next new chat session (after merging `fix/auth-redirect-and-cache-config` into `develop`)
 
 **Status:** NOT STARTED
 
@@ -154,7 +154,8 @@ Implement full CRUD APIs & UI for Income/Expense Transactions, Atomic Wallet-to-
 
 ### Dependencies
 
-- Phase 4 Wallets & Categories APIs & balance calculation — **Ready on `feature/wallet-management`**
+- Phase 4 Wallets & Categories APIs & balance calculation — **Merged into `develop` (`a1ce7ba`)**
+- Auth redirect fix, `next.config.ts` fix, and Pure shadcn/ui `radix-rhea` (`b27GcrRo`) design system — **Ready on `fix/auth-redirect-and-cache-config` (`000210b`)**
 - Phase 1–3 Auth, Prisma schema, shadcn/ui layout — **Ready**
 
 ### Acceptance Criteria
@@ -185,16 +186,15 @@ Implement full CRUD APIs & UI for Income/Expense Transactions, Atomic Wallet-to-
   - 4 structured commits covering Better Auth + Neon Prisma UUID config, `proxy.ts` + server session guards, `/api/v1/users/me` + `/preferences` APIs, Auth & Settings UI, and 44 unit tests + live Neon smoke test
 - **Phase 3 (Merged into `develop` @ `a4d6ef3`):**
   - Installed `next-themes` + 20 official shadcn/ui primitives + `AppProviders`, shared pattern components, responsive Dashboard Layout, upgraded Auth & Settings UI, added 6 core page shells, and navigation unit tests
-- **Phase 4 (On branch `feature/wallet-management`, split into 5 commits):**
-  - Commit 1 (`58b784c`): Added `src/constants/finance.ts`, Zod schemas (`wallet.ts`, `category.ts`), and `wallet.service.ts` + `category.service.ts` (Decimal balance calculation, batch `groupBy` avoiding N+1, atomic `isDefault`, IDOR `404`, system category `403`, safe archive/deactivation)
-  - Commit 2 (`5f3db9a`): Implemented 12 REST endpoints across `/api/v1/wallets/*` (`GET/POST`, `[id]`, `balance`, `transactions`) and `/api/v1/categories/*` (`GET/POST`, `[id]`)
-  - Commit 3 (`01979d4`): Built Wallet UI (`WalletOverview`, `WalletCard`, `WalletBalanceDisplay`, `WalletFormDialog`, `WalletDetailView`, shared `FinanceIcon`, `/wallets` & `/wallets/[id]`)
-  - Commit 4 (`4fa7257`): Built Category UI (`CategoryList` with EXPENSE/INCOME tabs & system lock badges, `CategoryFormDialog`, `CategoryIconPicker`, `CategoryColorPicker`, `/categories`)
-  - Commit 5: Added 4 unit test suites (21 new tests, 68/68 total passing), verified production build (22/22 routes), and updated `docs/TASKS.md` & `HANDOFF.md`
+- **Phase 4 (Merged into `develop` @ `a1ce7ba`):**
+  - Implemented Wallet & Category constants, Zod schemas, services (Decimal balance formula, batch `groupBy`, atomic `isDefault`, IDOR `404`, system category `403`, safe archive/deactivation), 12 REST API endpoints, `/wallets`, `/wallets/[id]`, `/categories` UI, and 21 new unit tests (68/68 total)
+- **Post-Phase 4 Fixes & Design System Overhaul (On branch `fix/auth-redirect-and-cache-config`):**
+  - Commit `f76a171`: Removed `cacheComponents: true` / `partialPrefetching: true` from `next.config.ts` (fixed Next.js 16 `Could not validate 'instant'` / stuck loading on dynamic routes), and moved guest-only `/sign-in` redirect from `src/proxy.ts` to `src/app/(auth)/layout.tsx` (fixed stale-cookie infinite redirect loop)
+  - Commit `000210b`: Migrated entire app & `docs/DESIGN.md` (v2.0) to **pure shadcn/ui design tokens only** using `npx shadcn@latest init --preset b27GcrRo --base radix --template next` (`radix-rhea`, `neutral` OKLCH); removed all legacy custom CSS variables; kept `sonner` as the official Radix toast component
 
 ### In Progress
 
-- Awaiting user review of Phase 4 Commit 5 and approval to merge `feature/wallet-management` into `develop`.
+- Ready to merge `fix/auth-redirect-and-cache-config` into `develop`, then start Phase 5 (`feature/transactions`) in a new chat session.
 
 ### Not Started
 
@@ -236,7 +236,8 @@ Implement full CRUD APIs & UI for Income/Expense Transactions, Atomic Wallet-to-
 | **Neon PostgreSQL + Prisma 7** with `@prisma/adapter-neon` | User hosts DB on Neon; Prisma 7 requires driver adapter | `src/lib/prisma.ts` uses `PrismaNeon`; `prisma.config.ts` uses `DIRECT_URL \|\| DATABASE_URL`; `pg` removed |
 | **Git Workflow (Mode B)** | User selected `main` + `develop` + `feature/*` and manual approval before commit/merge/push | AI must NEVER commit, merge, or push without explicit user instruction. Remote: `https://github.com/safwan-slh/personal-finance-management.git` |
 | **PostgreSQL CHECK Constraints** in initial migration | Enforce financial correctness at DB level (`DATABASE.md` Sec 7) | Positive amounts, distinct transfer wallets, valid budget date range & alert thresholds enforced in Postgres |
-| **Git binary path in sandbox** | macOS `/usr/bin/git` shim fails `xcode-select` inside sandbox | Use `/Library/Developer/CommandLineTools/usr/bin/git` for sandboxed git operations |
+| **Pure shadcn/ui Design Tokens (`b27GcrRo`)** | User standardized on pure shadcn tokens only (`radix-rhea`, `--base radix`, `neutral` OKLCH) | No custom CSS variables in `src/app/globals.css`; `docs/DESIGN.md` v2.0 is the source of truth; use `sonner` for Radix toast |
+| **Disable `cacheComponents` in `next.config.ts`** | Authenticated financial SaaS routes are user-scoped dynamic routes and must not risk cross-user caching or fail Next.js 16 `instant` validation | All dashboard/auth routes render dynamically on demand (`ƒ Dynamic`) |
 
 ### Database Changes
 
@@ -309,7 +310,7 @@ npm run db:seed
 | TypeScript (`npx tsc --noEmit`) | PASS | 0 errors |
 | ESLint (`npm run lint`) | PASS | 0 errors/warnings |
 | Unit Tests (`npm run test`) | PASS | 12 test files, 68/68 tests passed |
-| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (22/22 routes + Proxy) |
+| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (21/21 routes + Proxy) |
 | Prisma Validate & Generate | PASS | Prisma v7.10.1 |
 | Prisma Migrate & Seed (Neon) | PASS | `20261225063716_init` applied; seed verified idempotent (2 runs) |
 | Integration / Live Smoke Test | PASS | Verified `/api/auth/ok`, Sign Up (UUID), `GET/PATCH/DELETE /api/v1/users/me`, `/preferences`, privilege escalation block (`400`), and post-delete rejection (`403`) against Neon |
@@ -321,12 +322,12 @@ npm run db:seed
 
 ### Immediate Tasks
 
-1. Verify you are on the latest `develop` branch and create `feature/authentication` from `develop`.
-2. Present a short implementation plan for **Phase 2 (`TASK-059` – `TASK-082`)** and start implementing Better Auth (`src/lib/auth.ts`, `src/app/api/auth/[...all]/route.ts`), User Profile APIs, Auth UI, and Route Protection.
+1. Merge `fix/auth-redirect-and-cache-config` into `develop` so Phase 5 starts with the auth redirect fix, `next.config.ts` fix, and pure shadcn `b27GcrRo` design system.
+2. Create branch `feature/transactions` from `develop` and plan **Phase 5 — Transactions & Transfers (`TASK-150` – `TASK-199`)** in structured commits.
 
 ### Expected Outcome
 
-Working end-to-end Better Auth authentication (Sign Up, Sign In, Sign Out, Session), protected routes, and `/api/v1/users/me` + `/preferences` APIs with unit/integration tests passing.
+Full CRUD APIs and UI for Income/Expense Transactions and Atomic Wallet-to-Wallet Transfers (with Decimal balance updates, filtering, search, pagination, idempotency, and unit tests passing).
 
 ---
 
@@ -338,7 +339,8 @@ Working end-to-end Better Auth authentication (Sign Up, Sign In, Sign Out, Sessi
 | 2026-12-25 | Phase 1 — Database & Architecture | COMPLETED | Created 22-table Prisma schema, Neon adapter client, applied initial migration with CHECK constraints, ran idempotent seed, built backend foundation utilities & 27 unit tests; merged into `develop` (`6b28843`). |
 | 2026-12-25 | Phase 2 — Authentication & User Management | COMPLETED | Implemented Better Auth (UUID + Neon Prisma), Next.js 16 `proxy.ts`, server session guards, `/api/v1/users/me` + `/preferences` APIs, Auth & Settings UI, 44 unit tests, and live Neon smoke test; merged into `develop` (`9e95b7d`). |
 | 2026-12-25 | Phase 3 — Core UI & Layout | COMPLETED | Installed 20 shadcn/ui primitives + `next-themes`, built shared pattern components, responsive Dashboard Layout, upgraded Auth/Settings UI, added 6 core page shells, and merged into `develop` (`a4d6ef3`). |
-| 2026-12-25 | Phase 4 — Wallets & Categories | COMPLETED | Implemented Wallet & Category services (Decimal balance formula, batch `groupBy`, IDOR 404, system category 403, safe archive/deactivation), 12 REST API endpoints, `/wallets`, `/wallets/[id]`, and `/categories` UI, plus 21 new unit tests (68/68 total) and verified production build on `feature/wallet-management`. |
+| 2026-12-25 | Phase 4 — Wallets & Categories | COMPLETED | Implemented Wallet & Category services, 12 REST API endpoints, `/wallets`, `/wallets/[id]`, `/categories` UI, and 21 new unit tests (68/68 total); merged into `develop` (`a1ce7ba`). |
+| 2026-12-25 | Auth Fix & Pure shadcn Design System | COMPLETED | Fixed Next.js 16 `cacheComponents` error & stale-cookie `/sign-in` redirect loop (`f76a171`) and migrated entire app + `docs/DESIGN.md` v2.0 to pure shadcn/ui `radix-rhea` preset `b27GcrRo` tokens (`000210b`) on `fix/auth-redirect-and-cache-config`. |
 
 Avoid storing full chat transcripts here.
 

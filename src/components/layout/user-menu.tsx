@@ -54,7 +54,7 @@ export function UserMenu({ name, email, role }: UserMenuProps) {
           aria-label="เมนูผู้ใช้งาน"
         >
           <Avatar className="size-8">
-            <AvatarFallback className="bg-primary-light text-xs font-semibold text-primary">
+            <AvatarFallback className="bg-accent text-xs font-semibold text-accent-foreground">
               {initials}
             </AvatarFallback>
           </Avatar>
@@ -96,7 +96,7 @@ export function UserMenu({ name, email, role }: UserMenuProps) {
             void handleSignOut();
           }}
           disabled={isSigningOut}
-          className="text-expense focus:text-expense"
+          className="text-destructive focus:text-destructive"
         >
           {isSigningOut ? (
             <Loader2 className="mr-2 size-4 animate-spin" />

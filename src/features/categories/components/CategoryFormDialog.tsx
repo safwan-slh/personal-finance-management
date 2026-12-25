@@ -180,7 +180,7 @@ export function CategoryFormDialog({
                 {...register("name")}
               />
               {errors.name && (
-                <p className="text-xs text-expense">{errors.name.message}</p>
+                <p className="text-xs text-destructive">{errors.name.message}</p>
               )}
             </div>
 
@@ -210,7 +210,7 @@ export function CategoryFormDialog({
                 </SelectContent>
               </Select>
               {errors.type && (
-                <p className="text-xs text-expense">{errors.type.message}</p>
+                <p className="text-xs text-destructive">{errors.type.message}</p>
               )}
             </div>
           </div>
@@ -225,7 +225,7 @@ export function CategoryFormDialog({
               disabled={isSubmitting}
             />
             {errors.icon && (
-              <p className="text-xs text-expense">{errors.icon.message}</p>
+              <p className="text-xs text-destructive">{errors.icon.message}</p>
             )}
           </div>
 
@@ -239,7 +239,7 @@ export function CategoryFormDialog({
               disabled={isSubmitting}
             />
             {errors.color && (
-              <p className="text-xs text-expense">{errors.color.message}</p>
+              <p className="text-xs text-destructive">{errors.color.message}</p>
             )}
           </div>
 

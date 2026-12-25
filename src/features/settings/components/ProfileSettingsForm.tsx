@@ -119,7 +119,7 @@ export function ProfileSettingsForm({
               {...register("name")}
             />
             {errors.name && (
-              <p className="text-xs text-expense">{errors.name.message}</p>
+              <p className="text-xs text-destructive">{errors.name.message}</p>
             )}
           </div>
 
@@ -134,7 +134,7 @@ export function ProfileSettingsForm({
               {...register("image")}
             />
             {errors.image && (
-              <p className="text-xs text-expense">{errors.image.message}</p>
+              <p className="text-xs text-destructive">{errors.image.message}</p>
             )}
           </div>
 

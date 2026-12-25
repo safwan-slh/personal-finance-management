@@ -190,7 +190,7 @@ export function WalletFormDialog({
               {...register("name")}
             />
             {errors.name && (
-              <p className="text-xs text-expense">{errors.name.message}</p>
+              <p className="text-xs text-destructive">{errors.name.message}</p>
             )}
           </div>
 
@@ -216,7 +216,7 @@ export function WalletFormDialog({
                 </SelectContent>
               </Select>
               {errors.type && (
-                <p className="text-xs text-expense">{errors.type.message}</p>
+                <p className="text-xs text-destructive">{errors.type.message}</p>
               )}
             </div>
 
@@ -241,7 +241,7 @@ export function WalletFormDialog({
                 </SelectContent>
               </Select>
               {errors.currency && (
-                <p className="text-xs text-expense">{errors.currency.message}</p>
+                <p className="text-xs text-destructive">{errors.currency.message}</p>
               )}
             </div>
           </div>
@@ -261,7 +261,7 @@ export function WalletFormDialog({
               ยอดตั้งต้นใช้คำนวณยอดคงเหลือเริ่มต้นและจะไม่ถูกนับเป็นรายรับ
             </p>
             {errors.openingBalance && (
-              <p className="text-xs text-expense">
+              <p className="text-xs text-destructive">
                 {errors.openingBalance.message}
               </p>
             )}

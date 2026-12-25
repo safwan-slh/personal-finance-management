@@ -338,7 +338,7 @@ function CategoryItemCard({
               type="button"
               variant="ghost"
               size="icon-sm"
-              className="text-muted-foreground hover:text-expense"
+              className="text-muted-foreground hover:text-destructive"
               aria-label={`ลบหมวดหมู่ ${category.name}`}
               onClick={() => onDelete(category)}
             >
