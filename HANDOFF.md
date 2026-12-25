@@ -5,7 +5,7 @@
 > **Project:** Personal Finance Management SaaS  
 > **Version:** 1.0  
 > **Status:** Active  
-> **Last Updated:** YYYY-MM-DD
+> **Last Updated:** 2026-12-25
 
 ---
 
@@ -107,14 +107,13 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 | Phase | Description | Status |
 |---|---|---|
-| Phase 0 | Project Foundation | NOT STARTED |
-| Phase 1 | Authentication & Core Setup | NOT STARTED |
-| Phase 2 | Core Finance Features | NOT STARTED |
-| Phase 3 | Financial Planning | NOT STARTED |
-| Phase 4 | Analytics & SaaS Features | NOT STARTED |
-| Phase 5 | Testing & Deployment | NOT STARTED |
-
-Update this section as development progresses.
+| Phase 0 | Project Setup (`TASK-001` – `TASK-018`) | COMPLETED |
+| Phase 1 | Database & Architecture (`TASK-019` – `TASK-058`) | COMPLETED |
+| Phase 2 | Authentication & User Management (`TASK-059` – `TASK-082`) | NOT STARTED |
+| Phase 3 | Core UI & Layout | NOT STARTED |
+| Phase 4 | Wallets & Categories | NOT STARTED |
+| Phase 5 | Transactions & Transfers | NOT STARTED |
+| Phase 6–10 | Dashboard, Budgets, Analytics, Automation, SaaS | NOT STARTED |
 
 ### Status Definitions
 
@@ -126,127 +125,132 @@ Update this section as development progresses.
 
 ---
 
-## 5. Active Feature
+## 5. Active Feature (Next Up)
 
-> Update this section whenever starting a new feature.
+**Feature ID:** Phase 2 (`TASK-059` – `TASK-082`)
 
-**Feature ID:** [TASK-ID]
+**Feature Name:** Authentication & User Management (Better Auth)
 
-**Feature Name:** [Feature Name]
-
-**Development Chat:** [Chat Reference / Description]
+**Development Chat:** Next new chat session
 
 **Status:** NOT STARTED
 
-**Priority:** [HIGH / MEDIUM / LOW]
+**Priority:** P0 (Critical)
 
 ### Objective
 
-[Describe what this feature should accomplish.]
+Implement Better Auth (Email/Password + optional OAuth), server-side session resolution integrated with `src/server/middleware/auth-guard.ts`, User Profile & Preferences APIs (`/api/v1/users/me`, `/api/v1/users/me/preferences`), and Guest/User/Admin route protection.
 
 ### Scope
 
 **Included:**
-- [Requirement 1]
-- [Requirement 2]
-- [Requirement 3]
+- `src/lib/auth.ts` (Better Auth server config with Prisma adapter + `additionalFields` for `role` & `status`)
+- `src/lib/auth-client.ts` (Better Auth client helper)
+- `src/app/api/auth/[...all]/route.ts` (`toNextJsHandler(auth)`)
+- Sign Up, Sign In, Sign Out, Forgot/Reset Password flows
+- User Profile & Preferences endpoints (`GET/PATCH /api/v1/users/me`, `GET/PATCH /api/v1/users/me/preferences`)
+- Route protection for Guest, User, and Admin routes
 
 **Not Included:**
-- [Out-of-scope item 1]
-- [Out-of-scope item 2]
+- Wallets, Categories, Transactions, Transfers (Phase 4–5)
+- Subscription payment provider integration (Phase 10)
 
 ### Dependencies
 
-- [Required feature or component]
-- [Database table or API]
-- [Other dependencies]
+- Prisma Client (`src/lib/prisma.ts`) & Better Auth tables (`users`, `accounts`, `sessions`, `verifications`) — **Ready on Neon**
+- Backend helpers (`src/lib/api-response.ts`, `src/lib/api-error.ts`, `src/server/middleware/auth-guard.ts`) — **Ready**
+- `.env` with `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `DATABASE_URL`, `DIRECT_URL`
 
 ### Acceptance Criteria
 
-- [ ] [Testable requirement 1]
-- [ ] [Testable requirement 2]
-- [ ] [Testable requirement 3]
-- [ ] Responsive UI verified.
-- [ ] Error and loading states verified.
-- [ ] Authorization and data ownership verified where applicable.
-- [ ] No regression in related features.
+- [ ] Better Auth configured with Prisma adapter on Neon
+- [ ] Sign Up, Sign In, Sign Out, and Session retrieval work end-to-end
+- [ ] `auth-guard.ts` wired to real Better Auth server session
+- [ ] `GET/PATCH /api/v1/users/me` and `/preferences` verified with Zod & ownership checks
+- [ ] Unauthenticated requests to private APIs return `401 UNAUTHORIZED`
+- [ ] Responsive Auth UI with loading, error, and validation states
+- [ ] `tsc --noEmit`, `npm run lint`, `npm run test`, and `npm run build` pass
 
 ---
 
 ## 6. Current Implementation State
 
-Record what has actually been implemented.
-
 ### Completed
 
-- [Implemented functionality]
-- [Created components]
-- [Created API endpoints]
-- [Database changes]
+- **Phase 0 (Merged into `develop` @ `399247a` and pushed to `origin`):**
+  - Next.js 16.5.3 (App Router, TypeScript Strict Mode, Tailwind CSS v4, ESLint, `src/`, `@/*`)
+  - Installed UI, Backend, and Testing dependencies (Better Auth, Prisma 7, `@prisma/adapter-neon`, `@neondatabase/serverless`, Zod, React Hook Form, Recharts, Lucide, Decimal.js, Vitest, Testing Library, Playwright, Prettier)
+  - Configured Design System tokens (`DESIGN.md`) in `src/app/globals.css`, `IBM Plex Sans Thai` font in `src/app/layout.tsx`, shadcn/ui (`components.json`, `src/components/ui/button.tsx`), and UI states (`loading.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`)
+  - Configured `.env.example` (Neon `DATABASE_URL` + `DIRECT_URL`, Better Auth, App) and Zod env validation (`src/lib/env.ts`)
+- **Phase 1 (On branch `feature/database-architecture`):**
+  - Commit `49bb761`: `prisma.config.ts`, `prisma/schema.prisma` (all 22 tables + 16 enums), `src/lib/prisma.ts` (Neon adapter singleton), Initial Migration `20261225063716_init` (with PostgreSQL financial `CHECK` constraints) applied to Neon
+  - Commit `45022c5`: Idempotent `prisma/seed.ts` (3 plans, 17 Thai system categories, 5 app settings) verified with double-run on Neon
+  - Commit 3: Backend Foundation (`api-response.ts`, `api-error.ts`, `decimal.ts`, `pagination.ts`, `logger.ts`, `validations/common.ts`, `server/db/transaction.ts`, `server/middleware/auth-guard.ts`), 4 Unit Test suites (27/27 passing), `docs/TASKS.md`, and `HANDOFF.md` — merged into `develop` and pushed to `origin`
 
 ### In Progress
 
-- [Work currently being developed]
-- [Incomplete functionality]
+- None (ready to start Phase 2 on `feature/authentication` from `develop`).
 
 ### Not Started
 
-- [Remaining implementation]
+- Phase 2 (Authentication & User Management) onwards.
 
-### Files Created
+### Files Created (Phase 0 & Phase 1)
 
 | File Path | Description |
 |---|---|
-| `src/...` | [Purpose] |
+| `.gitignore`, `.env.example`, `.prettierrc`, `components.json`, `vitest.config.ts` | Project config, env template, formatting, shadcn/ui, Vitest |
+| `prisma.config.ts`, `prisma/schema.prisma`, `prisma/seed.ts` | Prisma 7 config, 22-table schema, idempotent seed script |
+| `prisma/migrations/20261225063716_init/migration.sql` | Initial Neon migration with financial `CHECK` constraints |
+| `src/app/layout.tsx`, `globals.css`, `page.tsx`, `loading.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx` | Root layout (`IBM Plex Sans Thai`), theme tokens, UI states |
+| `src/components/ui/button.tsx` | Starter shadcn/ui Button component |
+| `src/lib/env.ts`, `utils.ts`, `prisma.ts`, `logger.ts`, `api-response.ts`, `api-error.ts`, `decimal.ts`, `pagination.ts` | Core shared utilities & Neon Prisma singleton |
+| `src/lib/validations/common.ts` | Shared Zod schemas (UUID, decimal strings, currency, date, pagination) |
+| `src/server/db/transaction.ts` | Atomic Prisma transaction helper (`withTransaction`) |
+| `src/server/middleware/auth-guard.ts` | `requireAuth`, `requireRole`, `assertOwnership` (returns 404 to prevent IDOR) |
+| `tests/unit/env.test.ts`, `decimal.test.ts`, `pagination.test.ts`, `validations-common.test.ts`, `api-error-and-guard.test.ts` | 5 Unit Test files (27 tests total) |
 
 ### Files Modified
 
 | File Path | Changes |
 |---|---|
-| `src/...` | [What changed and why] |
+| `AGENTS.md`, `docs/API-SPEC.md`, `docs/DATABASE.md`, `docs/TASKS.md` | Standardized Authentication to Better Auth across all docs; recorded Git Mode B rules; marked Phase 0 & Phase 1 tasks DONE |
+| `package.json` | Added `typecheck`, `test`, `test:watch`, `format`, `db:seed` scripts and project dependencies |
 
 ### Files Deleted
 
-| File Path | Reason |
-|---|---|
-| `src/...` | [Reason, if applicable] |
-
-Do not list files that have not been verified in the codebase.
+- None
 
 ---
 
 ## 7. Technical Decisions
 
-Record important decisions that future sessions must understand.
-
 | Decision | Reason | Impact |
 |---|---|---|
-| [Decision 1] | [Reason] | [Affected modules] |
-| [Decision 2] | [Reason] | [Affected modules] |
+| Standardize on **Better Auth** (removed Auth.js refs) | User confirmed Better Auth across entire project | `users`, `accounts`, `sessions`, `verifications` schema, `/api/auth/[...all]`, `BETTER_AUTH_SECRET`/`BETTER_AUTH_URL` |
+| **Neon PostgreSQL + Prisma 7** with `@prisma/adapter-neon` | User hosts DB on Neon; Prisma 7 requires driver adapter | `src/lib/prisma.ts` uses `PrismaNeon`; `prisma.config.ts` uses `DIRECT_URL \|\| DATABASE_URL`; `pg` removed |
+| **Git Workflow (Mode B)** | User selected `main` + `develop` + `feature/*` and manual approval before commit/merge/push | AI must NEVER commit, merge, or push without explicit user instruction. Remote: `https://github.com/safwan-slh/personal-finance-management.git` |
+| **PostgreSQL CHECK Constraints** in initial migration | Enforce financial correctness at DB level (`DATABASE.md` Sec 7) | Positive amounts, distinct transfer wallets, valid budget date range & alert thresholds enforced in Postgres |
+| **Git binary path in sandbox** | macOS `/usr/bin/git` shim fails `xcode-select` inside sandbox | Use `/Library/Developer/CommandLineTools/usr/bin/git` for sandboxed git operations |
 
 ### Database Changes
 
-- Tables created: [List]
-- Tables modified: [List]
-- Migrations: [Migration names]
-- Schema changes: [Description]
+- Tables created (22): `users`, `accounts`, `sessions`, `verifications`, `wallets`, `categories`, `transactions`, `transfers`, `transaction_attachments`, `budgets`, `budget_categories`, `savings_goals`, `savings_contributions`, `recurring_transactions`, `bills`, `notifications`, `plans`, `subscriptions`, `payments`, `user_preferences`, `audit_logs`, `app_settings`
+- Migrations applied to Neon: `20261225063716_init`
+- Seed data applied to Neon: 3 plans, 17 Thai system categories, 5 app settings
 
 ### API Changes
 
-- Endpoints created: [List]
-- Endpoints modified: [List]
-- Request/response changes: [Description]
+- No Route Handlers created yet (planned for Phase 2: `/api/auth/[...all]` and `/api/v1/users/me*`).
 
 ### Important Business Rules
 
-- Money values must use Decimal, not FLOAT.
-- Transfers must be processed atomically.
-- Users can only access their own financial data.
+- Money values must use `Decimal(19, 4)` and `src/lib/decimal.ts`, never JS `number` / FLOAT.
+- Transfers and bill payments must be processed atomically via `withTransaction`.
+- Users can only access their own financial data; `assertOwnership` returns `404 NOT_FOUND` to avoid IDOR enumeration.
 - Savings contributions must not be counted as expenses.
-- Recurring transaction processing must be idempotent.
+- Recurring transaction processing must be idempotent (`@@unique([recurringTransactionId, scheduledFor])`).
 - Subscription entitlements must be verified on the server.
-
-Record additional feature-specific rules here.
 
 ---
 
@@ -254,27 +258,23 @@ Record additional feature-specific rules here.
 
 | ID | Issue | Severity | Status |
 |---|---|---|---|
-| BUG-001 | [Issue description] | [HIGH/MEDIUM/LOW] | OPEN |
-| BUG-002 | [Issue description] | [HIGH/MEDIUM/LOW] | OPEN |
+| NOTE-001 | `npm run build` and `prisma migrate` / `db:seed` require network access (Google Fonts & Neon) outside standard sandbox | LOW | KNOWN |
+| NOTE-002 | `vitest.config.ts` prints a Vite CJS-to-ESM warning (harmless, all tests pass) | LOW | KNOWN |
 
 ### Blockers
 
-- [Describe anything preventing progress.]
+- None.
 
 ### Warnings
 
-- [Potential problems or technical debt.]
-- [Areas requiring additional testing.]
-
-Do not hide unresolved issues when handing over work.
+- Never commit `.env` (verified ignored by `.gitignore`).
+- Before starting Phase 2, confirm whether Phase 1 Commit 3 has been committed and merged into `develop`.
 
 ---
 
 ## 9. Testing & Verification
 
 ### Commands
-
-Record the actual commands used in this project.
 
 ```bash
 # Development
@@ -286,61 +286,51 @@ npx tsc --noEmit
 # Lint
 npm run lint
 
+# Unit tests
+npm run test
+
 # Production build
 npm run build
+
+# Prisma validation & seed
+npx prisma validate && npx prisma generate
+npm run db:seed
 ```
 
 ### Verification Results
 
 | Check | Result | Notes |
 |---|---|---|
-| TypeScript | NOT RUN | |
-| ESLint | NOT RUN | |
-| Build | NOT RUN | |
-| Unit Tests | NOT RUN | |
-| Integration Tests | NOT RUN | |
-| Manual UI Tests | NOT RUN | |
-
-Use `PASS`, `FAIL`, `NOT RUN`, or `NOT APPLICABLE`.
-
-Never mark a test as PASS unless it has actually been executed successfully.
+| TypeScript (`npx tsc --noEmit`) | PASS | 0 errors |
+| ESLint (`npm run lint`) | PASS | 0 errors/warnings |
+| Unit Tests (`npm run test`) | PASS | 5 test files, 27/27 tests passed |
+| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly |
+| Prisma Validate & Generate | PASS | Prisma v7.10.1 |
+| Prisma Migrate & Seed (Neon) | PASS | `20261225063716_init` applied; seed verified idempotent (2 runs) |
+| Integration Tests | NOT RUN | Planned from Phase 2 onwards |
+| Manual UI Tests | NOT RUN | Planned from Phase 2 onwards |
 
 ---
 
 ## 10. Next Steps
 
-List the exact actions the next AI session should perform.
-
 ### Immediate Tasks
 
-1. [Next action]
-2. [Next action]
-3. [Next action]
-
-### Suggested Implementation Order
-
-1. Inspect existing implementation.
-2. Resolve outstanding blockers.
-3. Complete unfinished functionality.
-4. Implement remaining requirements.
-5. Run relevant tests.
-6. Verify acceptance criteria.
-7. Update TASKS.md and HANDOFF.md.
+1. Verify you are on the latest `develop` branch and create `feature/authentication` from `develop`.
+2. Present a short implementation plan for **Phase 2 (`TASK-059` – `TASK-082`)** and start implementing Better Auth (`src/lib/auth.ts`, `src/app/api/auth/[...all]/route.ts`), User Profile APIs, Auth UI, and Route Protection.
 
 ### Expected Outcome
 
-[Describe the expected result when the next session finishes.]
+Working end-to-end Better Auth authentication (Sign Up, Sign In, Sign Out, Session), protected routes, and `/api/v1/users/me` + `/preferences` APIs with unit/integration tests passing.
 
 ---
 
 ## 11. Session Handoff Log
 
-Keep only a short history of important handoffs.
-
 | Date | Feature | Status | Summary |
 |---|---|---|---|
-| YYYY-MM-DD | [Feature] | COMPLETED | [Short summary] |
-| YYYY-MM-DD | [Feature] | IN PROGRESS | [Short summary] |
+| 2026-12-25 | Phase 0 — Project Setup | COMPLETED | Initialized Next.js 16, Tailwind v4, shadcn/ui, Better Auth & Neon Prisma 7 deps, theme tokens, env validation; merged to `develop` (`399247a`) and pushed to `origin`. |
+| 2026-12-25 | Phase 1 — Database & Architecture | COMPLETED | Created 22-table Prisma schema, Neon adapter client, applied initial migration with CHECK constraints, ran idempotent seed, built backend foundation utilities & 27 unit tests on `feature/database-architecture`. |
 
 Avoid storing full chat transcripts here.
 
