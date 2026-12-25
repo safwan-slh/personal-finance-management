@@ -109,8 +109,8 @@ HANDOFF.md must not silently override the specifications in the documents above.
 |---|---|---|
 | Phase 0 | Project Setup (`TASK-001` – `TASK-018`) | COMPLETED |
 | Phase 1 | Database & Architecture (`TASK-019` – `TASK-058`) | COMPLETED |
-| Phase 2 | Authentication & User Management (`TASK-059` – `TASK-082`) | NOT STARTED |
-| Phase 3 | Core UI & Layout | NOT STARTED |
+| Phase 2 | Authentication & User Management (`TASK-059` – `TASK-082`) | COMPLETED |
+| Phase 3 | Core UI & Layout (`TASK-083` – `TASK-124`) | NOT STARTED |
 | Phase 4 | Wallets & Categories | NOT STARTED |
 | Phase 5 | Transactions & Transfers | NOT STARTED |
 | Phase 6–10 | Dashboard, Budgets, Analytics, Automation, SaaS | NOT STARTED |
@@ -127,11 +127,11 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 ## 5. Active Feature (Next Up)
 
-**Feature ID:** Phase 2 (`TASK-059` – `TASK-082`)
+**Feature ID:** Phase 3 (`TASK-083` – `TASK-124`)
 
-**Feature Name:** Authentication & User Management (Better Auth)
+**Feature Name:** Core UI & Layout
 
-**Development Chat:** Next new chat session
+**Development Chat:** Next new chat session (after merging `feature/authentication` into `develop`)
 
 **Status:** NOT STARTED
 
@@ -139,36 +139,29 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 ### Objective
 
-Implement Better Auth (Email/Password + optional OAuth), server-side session resolution integrated with `src/server/middleware/auth-guard.ts`, User Profile & Preferences APIs (`/api/v1/users/me`, `/api/v1/users/me/preferences`), and Guest/User/Admin route protection.
+Build the complete Design System shared components (`DESIGN.md`), responsive Dashboard Layout (Sidebar, Header, User Menu, Mobile Navigation, Breadcrumbs), and core page shells ready for Phase 4–5 financial modules.
 
 ### Scope
 
 **Included:**
-- `src/lib/auth.ts` (Better Auth server config with Prisma adapter + `additionalFields` for `role` & `status`)
-- `src/lib/auth-client.ts` (Better Auth client helper)
-- `src/app/api/auth/[...all]/route.ts` (`toNextJsHandler(auth)`)
-- Sign Up, Sign In, Sign Out, Forgot/Reset Password flows
-- User Profile & Preferences endpoints (`GET/PATCH /api/v1/users/me`, `GET/PATCH /api/v1/users/me/preferences`)
-- Route protection for Guest, User, and Admin routes
+- Shared shadcn/ui components (Select, Textarea, Dialog, Dropdown Menu, Badge, Table, Tabs, Toast, Confirmation Dialog, Empty State, Loading Skeleton, Error State)
+- Dashboard Layout (Sidebar, Header, User Menu, Mobile Navigation)
+- Core page shells (Landing, Dashboard, Transactions, Wallets, Categories, Budgets, Savings Goals, Analytics, Settings)
 
 **Not Included:**
-- Wallets, Categories, Transactions, Transfers (Phase 4–5)
-- Subscription payment provider integration (Phase 10)
+- Wallet/Category/Transaction business logic & APIs (Phase 4–5)
 
 ### Dependencies
 
-- Prisma Client (`src/lib/prisma.ts`) & Better Auth tables (`users`, `accounts`, `sessions`, `verifications`) — **Ready on Neon**
-- Backend helpers (`src/lib/api-response.ts`, `src/lib/api-error.ts`, `src/server/middleware/auth-guard.ts`) — **Ready**
-- `.env` with `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `DATABASE_URL`, `DIRECT_URL`
+- Phase 0 Design tokens & `IBM Plex Sans Thai` font — **Ready**
+- Phase 2 Authentication, `proxy.ts`, and `(dashboard)/layout.tsx` — **Ready on `feature/authentication`**
 
 ### Acceptance Criteria
 
-- [ ] Better Auth configured with Prisma adapter on Neon
-- [ ] Sign Up, Sign In, Sign Out, and Session retrieval work end-to-end
-- [ ] `auth-guard.ts` wired to real Better Auth server session
-- [ ] `GET/PATCH /api/v1/users/me` and `/preferences` verified with Zod & ownership checks
-- [ ] Unauthenticated requests to private APIs return `401 UNAUTHORIZED`
-- [ ] Responsive Auth UI with loading, error, and validation states
+- [ ] UI matches `DESIGN.md` tokens & responsive breakpoints
+- [ ] Shared components reusable across features
+- [ ] Loading, Empty, and Error states implemented
+- [ ] Keyboard navigation & no unintended horizontal overflow
 - [ ] `tsc --noEmit`, `npm run lint`, `npm run test`, and `npm run build` pass
 
 ---
@@ -187,13 +180,19 @@ Implement Better Auth (Email/Password + optional OAuth), server-side session res
   - Commit `45022c5`: Idempotent `prisma/seed.ts` (3 plans, 17 Thai system categories, 5 app settings) verified with double-run on Neon
   - Commit 3: Backend Foundation (`api-response.ts`, `api-error.ts`, `decimal.ts`, `pagination.ts`, `logger.ts`, `validations/common.ts`, `server/db/transaction.ts`, `server/middleware/auth-guard.ts`), 4 Unit Test suites (27/27 passing), `docs/TASKS.md`, and `HANDOFF.md` — merged into `develop` and pushed to `origin`
 
+- **Phase 2 (On branch `feature/authentication`, split into 4 commits):**
+  - Commit 1: Better Auth server (`src/lib/auth.ts` with `prismaAdapter`, `generateId: "uuid"`, `emailAndPassword`, conditional Google OAuth, `additionalFields` for `role`/`status` with `input: false`, `cookieCache`, `nextCookies()`, `databaseHooks`), client (`src/lib/auth-client.ts`), email helper (`src/lib/email.ts`), route handler (`src/app/api/auth/[...all]/route.ts`), server session (`src/server/auth/session.ts`), and Next.js 16 route proxy (`src/proxy.ts`)
+  - Commit 2: User Profile & Preferences API (`GET/PATCH/DELETE /api/v1/users/me`, `GET/PATCH /api/v1/users/me/preferences`), `src/server/services/user.service.ts`, and Zod schemas (`src/lib/validations/auth.ts`, `src/lib/validations/user.ts`)
+  - Commit 3: Auth & Settings UI (`sign-in`, `sign-up`, `forgot-password`, `reset-password`, `dashboard`, `settings`, `admin`, `page.tsx`) + UI primitives (`input`, `label`, `card`, `alert`)
+  - Commit 4: Unit/security test suites (44/44 total tests passing) + updated `docs/TASKS.md` & `HANDOFF.md`
+
 ### In Progress
 
-- None (ready to start Phase 2 on `feature/authentication` from `develop`).
+- Awaiting user approval to merge `feature/authentication` into `develop` and push.
 
 ### Not Started
 
-- Phase 2 (Authentication & User Management) onwards.
+- Phase 3 (Core UI & Layout) onwards.
 
 ### Files Created (Phase 0 & Phase 1)
 
@@ -303,11 +302,11 @@ npm run db:seed
 |---|---|---|
 | TypeScript (`npx tsc --noEmit`) | PASS | 0 errors |
 | ESLint (`npm run lint`) | PASS | 0 errors/warnings |
-| Unit Tests (`npm run test`) | PASS | 5 test files, 27/27 tests passed |
-| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly |
+| Unit Tests (`npm run test`) | PASS | 7 test files, 44/44 tests passed |
+| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (13/13 pages + Proxy) |
 | Prisma Validate & Generate | PASS | Prisma v7.10.1 |
 | Prisma Migrate & Seed (Neon) | PASS | `20261225063716_init` applied; seed verified idempotent (2 runs) |
-| Integration Tests | NOT RUN | Planned from Phase 2 onwards |
+| Integration / Live Smoke Test | PASS | Verified `/api/auth/ok`, Sign Up (UUID), `GET/PATCH/DELETE /api/v1/users/me`, `/preferences`, privilege escalation block (`400`), and post-delete rejection (`403`) against Neon |
 | Manual UI Tests | NOT RUN | Planned from Phase 2 onwards |
 
 ---
@@ -330,7 +329,8 @@ Working end-to-end Better Auth authentication (Sign Up, Sign In, Sign Out, Sessi
 | Date | Feature | Status | Summary |
 |---|---|---|---|
 | 2026-12-25 | Phase 0 — Project Setup | COMPLETED | Initialized Next.js 16, Tailwind v4, shadcn/ui, Better Auth & Neon Prisma 7 deps, theme tokens, env validation; merged to `develop` (`399247a`) and pushed to `origin`. |
-| 2026-12-25 | Phase 1 — Database & Architecture | COMPLETED | Created 22-table Prisma schema, Neon adapter client, applied initial migration with CHECK constraints, ran idempotent seed, built backend foundation utilities & 27 unit tests on `feature/database-architecture`. |
+| 2026-12-25 | Phase 1 — Database & Architecture | COMPLETED | Created 22-table Prisma schema, Neon adapter client, applied initial migration with CHECK constraints, ran idempotent seed, built backend foundation utilities & 27 unit tests; merged into `develop` (`6b28843`). |
+| 2026-12-25 | Phase 2 — Authentication & User Management | COMPLETED | Implemented Better Auth (UUID + Neon Prisma), Next.js 16 `proxy.ts`, server session guards, `/api/v1/users/me` + `/preferences` APIs, Auth & Settings UI, 44 unit tests, and live Neon smoke test on `feature/authentication` (4 structured commits). |
 
 Avoid storing full chat transcripts here.
 
