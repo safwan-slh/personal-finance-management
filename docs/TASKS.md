@@ -236,37 +236,37 @@ tests/
 
 ## 4.1 Database Design
 
-- [ ] TASK-019 ออกแบบ Prisma Schema
-- [ ] TASK-020 สร้าง User Model
-- [ ] TASK-021 สร้าง Auth Models
-- [ ] TASK-022 สร้าง Wallet Model
-- [ ] TASK-023 สร้าง Category Model
-- [ ] TASK-024 สร้าง Transaction Model
-- [ ] TASK-025 สร้าง Transfer Model หรือโครงสร้าง Transfer ที่เลือกใช้
-- [ ] TASK-026 สร้าง Transaction Attachment Model
-- [ ] TASK-027 สร้าง Budget Model
-- [ ] TASK-028 สร้าง Budget Category Model
-- [ ] TASK-029 สร้าง Savings Goal Model
-- [ ] TASK-030 สร้าง Savings Contribution Model
-- [ ] TASK-031 สร้าง Recurring Transaction Model
-- [ ] TASK-032 สร้าง Bill Model
-- [ ] TASK-033 สร้าง Notification Model
-- [ ] TASK-034 สร้าง Plan Model
-- [ ] TASK-035 สร้าง Subscription Model
-- [ ] TASK-036 สร้าง Payment Model
-- [ ] TASK-037 สร้าง User Preferences Model
-- [ ] TASK-038 สร้าง Audit Log Model
-- [ ] TASK-039 สร้าง App Settings Model
+- [x] TASK-019 ออกแบบ Prisma Schema
+- [x] TASK-020 สร้าง User Model
+- [x] TASK-021 สร้าง Auth Models
+- [x] TASK-022 สร้าง Wallet Model
+- [x] TASK-023 สร้าง Category Model
+- [x] TASK-024 สร้าง Transaction Model
+- [x] TASK-025 สร้าง Transfer Model หรือโครงสร้าง Transfer ที่เลือกใช้
+- [x] TASK-026 สร้าง Transaction Attachment Model
+- [x] TASK-027 สร้าง Budget Model
+- [x] TASK-028 สร้าง Budget Category Model
+- [x] TASK-029 สร้าง Savings Goal Model
+- [x] TASK-030 สร้าง Savings Contribution Model
+- [x] TASK-031 สร้าง Recurring Transaction Model
+- [x] TASK-032 สร้าง Bill Model
+- [x] TASK-033 สร้าง Notification Model
+- [x] TASK-034 สร้าง Plan Model
+- [x] TASK-035 สร้าง Subscription Model
+- [x] TASK-036 สร้าง Payment Model
+- [x] TASK-037 สร้าง User Preferences Model
+- [x] TASK-038 สร้าง Audit Log Model
+- [x] TASK-039 สร้าง App Settings Model
 
 ## 4.2 Database Configuration
 
-- [ ] TASK-040 เชื่อมต่อ PostgreSQL
-- [ ] TASK-041 ตั้งค่า Prisma Client
-- [ ] TASK-042 สร้าง Initial Migration
-- [ ] TASK-043 ตรวจสอบ Foreign Keys
-- [ ] TASK-044 ตรวจสอบ Unique Constraints
-- [ ] TASK-045 เพิ่ม Indexes ที่จำเป็น
-- [ ] TASK-046 ตั้งค่า Decimal สำหรับข้อมูลการเงิน
+- [x] TASK-040 เชื่อมต่อ PostgreSQL
+- [x] TASK-041 ตั้งค่า Prisma Client
+- [x] TASK-042 สร้าง Initial Migration
+- [x] TASK-043 ตรวจสอบ Foreign Keys
+- [x] TASK-044 ตรวจสอบ Unique Constraints
+- [x] TASK-045 เพิ่ม Indexes ที่จำเป็น
+- [x] TASK-046 ตั้งค่า Decimal สำหรับข้อมูลการเงิน
 - [ ] TASK-047 สร้าง Seed Script
 - [ ] TASK-048 สร้าง Development Seed Data
 
