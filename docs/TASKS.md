@@ -267,8 +267,8 @@ tests/
 - [x] TASK-044 ตรวจสอบ Unique Constraints
 - [x] TASK-045 เพิ่ม Indexes ที่จำเป็น
 - [x] TASK-046 ตั้งค่า Decimal สำหรับข้อมูลการเงิน
-- [ ] TASK-047 สร้าง Seed Script
-- [ ] TASK-048 สร้าง Development Seed Data
+- [x] TASK-047 สร้าง Seed Script
+- [x] TASK-048 สร้าง Development Seed Data
 
 ## 4.3 Backend Foundation
 

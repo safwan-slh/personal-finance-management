@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "db:seed": "node prisma/seed.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.29",
