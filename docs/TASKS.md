@@ -317,48 +317,48 @@ tests/
 
 ## 5.1 Authentication
 
-- [ ] TASK-059 ตั้งค่า Better Auth
-- [ ] TASK-060 กำหนด Authentication Provider
-- [ ] TASK-061 สร้าง Sign Up Flow
-- [ ] TASK-062 สร้าง Sign In Flow
-- [ ] TASK-063 สร้าง Sign Out Flow
-- [ ] TASK-064 สร้าง Session Management
-- [ ] TASK-065 สร้าง Password Hashing หากใช้ Credentials
-- [ ] TASK-066 สร้าง Forgot Password Flow
-- [ ] TASK-067 สร้าง Reset Password Flow
-- [ ] TASK-068 สร้าง Email Verification หาก Product Policy กำหนด
+- [x] TASK-059 ตั้งค่า Better Auth
+- [x] TASK-060 กำหนด Authentication Provider
+- [x] TASK-061 สร้าง Sign Up Flow
+- [x] TASK-062 สร้าง Sign In Flow
+- [x] TASK-063 สร้าง Sign Out Flow
+- [x] TASK-064 สร้าง Session Management
+- [x] TASK-065 สร้าง Password Hashing หากใช้ Credentials
+- [x] TASK-066 สร้าง Forgot Password Flow
+- [x] TASK-067 สร้าง Reset Password Flow
+- [x] TASK-068 สร้าง Email Verification หาก Product Policy กำหนด
 
 ## 5.2 User Profile
 
-- [ ] TASK-069 สร้าง GET `/api/v1/users/me`
-- [ ] TASK-070 สร้าง PATCH `/api/v1/users/me`
-- [ ] TASK-071 สร้าง GET `/api/v1/users/me/preferences`
-- [ ] TASK-072 สร้าง PATCH `/api/v1/users/me/preferences`
-- [ ] TASK-073 สร้าง Account Settings UI
-- [ ] TASK-074 สร้าง Profile Settings UI
-- [ ] TASK-075 สร้าง Change Password UI
-- [ ] TASK-076 สร้าง Account Deletion Flow
+- [x] TASK-069 สร้าง GET `/api/v1/users/me`
+- [x] TASK-070 สร้าง PATCH `/api/v1/users/me`
+- [x] TASK-071 สร้าง GET `/api/v1/users/me/preferences`
+- [x] TASK-072 สร้าง PATCH `/api/v1/users/me/preferences`
+- [x] TASK-073 สร้าง Account Settings UI
+- [x] TASK-074 สร้าง Profile Settings UI
+- [x] TASK-075 สร้าง Change Password UI
+- [x] TASK-076 สร้าง Account Deletion Flow
 
 ## 5.3 Authorization
 
-- [ ] TASK-077 สร้าง Guest Route Protection
-- [ ] TASK-078 สร้าง User Route Protection
-- [ ] TASK-079 สร้าง Admin Route Protection
-- [ ] TASK-080 ตรวจสอบ Resource Ownership
-- [ ] TASK-081 ป้องกัน Privilege Escalation
-- [ ] TASK-082 ป้องกัน IDOR
+- [x] TASK-077 สร้าง Guest Route Protection
+- [x] TASK-078 สร้าง User Route Protection
+- [x] TASK-079 สร้าง Admin Route Protection
+- [x] TASK-080 ตรวจสอบ Resource Ownership
+- [x] TASK-081 ป้องกัน Privilege Escalation
+- [x] TASK-082 ป้องกัน IDOR
 
 ### Acceptance Criteria
 
-- [ ] User สมัครสมาชิกได้
-- [ ] User เข้าสู่ระบบได้
-- [ ] User ออกจากระบบได้
-- [ ] Session ทำงานถูกต้อง
-- [ ] Password ถูก Hash ก่อนบันทึก
-- [ ] Guest ไม่สามารถเข้าหน้า Private ได้
-- [ ] User เข้าถึงข้อมูลของตนเองเท่านั้น
-- [ ] User ไม่สามารถเปลี่ยน Role ตัวเอง
-- [ ] Admin Route มีการตรวจสอบสิทธิ์ฝั่ง Server
+- [x] User สมัครสมาชิกได้
+- [x] User เข้าสู่ระบบได้
+- [x] User ออกจากระบบได้
+- [x] Session ทำงานถูกต้อง
+- [x] Password ถูก Hash ก่อนบันทึก
+- [x] Guest ไม่สามารถเข้าหน้า Private ได้
+- [x] User เข้าถึงข้อมูลของตนเองเท่านั้น
+- [x] User ไม่สามารถเปลี่ยน Role ตัวเอง
+- [x] Admin Route มีการตรวจสอบสิทธิ์ฝั่ง Server
 
 ---
 
