@@ -507,61 +507,61 @@ tests/
 
 ## 8.1 Transaction API
 
-- [ ] TASK-150 สร้าง GET `/api/v1/transactions`
-- [ ] TASK-151 สร้าง GET `/api/v1/transactions/{id}`
-- [ ] TASK-152 สร้าง POST `/api/v1/transactions`
-- [ ] TASK-153 สร้าง PATCH `/api/v1/transactions/{id}`
-- [ ] TASK-154 สร้าง DELETE `/api/v1/transactions/{id}`
-- [ ] TASK-155 สร้าง Transaction Validation Schema
-- [ ] TASK-156 สร้าง Transaction Service
-- [ ] TASK-157 สร้าง Transaction Filtering
-- [ ] TASK-158 สร้าง Transaction Pagination
-- [ ] TASK-159 สร้าง Transaction Sorting
-- [ ] TASK-160 สร้าง Transaction Search
-- [ ] TASK-161 สร้าง Balance Calculation
-- [ ] TASK-162 สร้าง Transaction Idempotency สำหรับการสร้างรายการ
+- [x] TASK-150 สร้าง GET `/api/v1/transactions`
+- [x] TASK-151 สร้าง GET `/api/v1/transactions/{id}`
+- [x] TASK-152 สร้าง POST `/api/v1/transactions`
+- [x] TASK-153 สร้าง PATCH `/api/v1/transactions/{id}`
+- [x] TASK-154 สร้าง DELETE `/api/v1/transactions/{id}`
+- [x] TASK-155 สร้าง Transaction Validation Schema
+- [x] TASK-156 สร้าง Transaction Service
+- [x] TASK-157 สร้าง Transaction Filtering
+- [x] TASK-158 สร้าง Transaction Pagination
+- [x] TASK-159 สร้าง Transaction Sorting
+- [x] TASK-160 สร้าง Transaction Search
+- [x] TASK-161 สร้าง Balance Calculation
+- [x] TASK-162 สร้าง Transaction Idempotency สำหรับการสร้างรายการ
 
 ## 8.2 Transaction UI
 
-- [ ] TASK-163 สร้าง Transaction List
-- [ ] TASK-164 สร้าง Transaction Table
-- [ ] TASK-165 สร้าง Transaction Card สำหรับ Mobile
-- [ ] TASK-166 สร้าง Add Transaction Dialog
-- [ ] TASK-167 สร้าง Edit Transaction Dialog
-- [ ] TASK-168 สร้าง Delete Transaction Confirmation
-- [ ] TASK-169 สร้าง Income Form
-- [ ] TASK-170 สร้าง Expense Form
-- [ ] TASK-171 สร้าง Transaction Type Selector
-- [ ] TASK-172 สร้าง Amount Input
-- [ ] TASK-173 สร้าง Wallet Selector
-- [ ] TASK-174 สร้าง Category Selector
-- [ ] TASK-175 สร้าง Date Picker
-- [ ] TASK-176 สร้าง Transaction Filters
-- [ ] TASK-177 สร้าง Transaction Search UI
+- [x] TASK-163 สร้าง Transaction List
+- [x] TASK-164 สร้าง Transaction Table
+- [x] TASK-165 สร้าง Transaction Card สำหรับ Mobile
+- [x] TASK-166 สร้าง Add Transaction Dialog
+- [x] TASK-167 สร้าง Edit Transaction Dialog
+- [x] TASK-168 สร้าง Delete Transaction Confirmation
+- [x] TASK-169 สร้าง Income Form
+- [x] TASK-170 สร้าง Expense Form
+- [x] TASK-171 สร้าง Transaction Type Selector
+- [x] TASK-172 สร้าง Amount Input
+- [x] TASK-173 สร้าง Wallet Selector
+- [x] TASK-174 สร้าง Category Selector
+- [x] TASK-175 สร้าง Date Picker
+- [x] TASK-176 สร้าง Transaction Filters
+- [x] TASK-177 สร้าง Transaction Search UI
 
 ## 8.3 Transfer API
 
-- [ ] TASK-178 สร้าง GET `/api/v1/transfers`
-- [ ] TASK-179 สร้าง GET `/api/v1/transfers/{id}`
-- [ ] TASK-180 สร้าง POST `/api/v1/transfers`
-- [ ] TASK-181 สร้าง DELETE `/api/v1/transfers/{id}`
-- [ ] TASK-182 สร้าง Transfer Validation Schema
-- [ ] TASK-183 สร้าง Transfer Service
-- [ ] TASK-184 ใช้ Prisma Transaction สำหรับการโอน
-- [ ] TASK-185 สร้าง Idempotency Handling
-- [ ] TASK-186 ตรวจสอบ Source และ Destination Wallet
-- [ ] TASK-187 ตรวจสอบ Currency Compatibility
+- [x] TASK-178 สร้าง GET `/api/v1/transfers`
+- [x] TASK-179 สร้าง GET `/api/v1/transfers/{id}`
+- [x] TASK-180 สร้าง POST `/api/v1/transfers`
+- [x] TASK-181 สร้าง DELETE `/api/v1/transfers/{id}`
+- [x] TASK-182 สร้าง Transfer Validation Schema
+- [x] TASK-183 สร้าง Transfer Service
+- [x] TASK-184 ใช้ Prisma Transaction สำหรับการโอน
+- [x] TASK-185 สร้าง Idempotency Handling
+- [x] TASK-186 ตรวจสอบ Source และ Destination Wallet
+- [x] TASK-187 ตรวจสอบ Currency Compatibility
 
 ## 8.4 Transfer UI
 
-- [ ] TASK-188 สร้าง Transfer Form
-- [ ] TASK-189 สร้าง Source Wallet Selector
-- [ ] TASK-190 สร้าง Destination Wallet Selector
-- [ ] TASK-191 สร้าง Transfer Summary
-- [ ] TASK-192 สร้าง Transfer History
-- [ ] TASK-193 สร้าง Transfer Confirmation
+- [x] TASK-188 สร้าง Transfer Form
+- [x] TASK-189 สร้าง Source Wallet Selector
+- [x] TASK-190 สร้าง Destination Wallet Selector
+- [x] TASK-191 สร้าง Transfer Summary
+- [x] TASK-192 สร้าง Transfer History
+- [x] TASK-193 สร้าง Transfer Confirmation
 
-## 8.5 Transaction Attachments
+## 8.5 Transaction Attachments *(Deferred until S3/Blob storage is configured)*
 
 - [ ] TASK-194 สร้าง Attachment Upload API
 - [ ] TASK-195 สร้าง Attachment List API
@@ -572,21 +572,21 @@ tests/
 
 ### Acceptance Criteria
 
-- [ ] สร้าง Income ได้
-- [ ] สร้าง Expense ได้
-- [ ] แก้ไข Transaction ได้
-- [ ] ลบ Transaction ได้ตามนโยบาย
-- [ ] Filter ตามวันที่ได้
-- [ ] Filter ตาม Wallet ได้
-- [ ] Filter ตาม Category ได้
-- [ ] Search Transaction ได้
-- [ ] Pagination ทำงาน
-- [ ] Balance คำนวณถูกต้อง
-- [ ] Transfer ทำงานแบบ Atomic
-- [ ] Transfer ไม่ถูกนับเป็น Income หรือ Expense
-- [ ] Transfer ไม่สามารถโอนเข้า Wallet ของ User คนอื่น
-- [ ] Request ซ้ำไม่สร้างรายการทางการเงินซ้ำ
-- [ ] Attachment เข้าถึงได้เฉพาะเจ้าของรายการ
+- [x] สร้าง Income ได้
+- [x] สร้าง Expense ได้
+- [x] แก้ไข Transaction ได้
+- [x] ลบ Transaction ได้ตามนโยบาย
+- [x] Filter ตามวันที่ได้
+- [x] Filter ตาม Wallet ได้
+- [x] Filter ตาม Category ได้
+- [x] Search Transaction ได้
+- [x] Pagination ทำงาน
+- [x] Balance คำนวณถูกต้อง
+- [x] Transfer ทำงานแบบ Atomic
+- [x] Transfer ไม่ถูกนับเป็น Income หรือ Expense
+- [x] Transfer ไม่สามารถโอนเข้า Wallet ของ User คนอื่น
+- [x] Request ซ้ำไม่สร้างรายการทางการเงินซ้ำ
+- [ ] Attachment เข้าถึงได้เฉพาะเจ้าของรายการ *(Deferred with Section 8.5)*
 
 **Critical Test Cases**
 

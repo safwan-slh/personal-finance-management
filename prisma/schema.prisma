@@ -292,6 +292,7 @@ model Transaction {
   description            String?         @db.VarChar(255)
   note                   String?         @db.Text
   transactionDate        DateTime        @map("transaction_date") @db.Timestamptz
+  idempotencyKey         String?         @map("idempotency_key") @db.VarChar(128)
   createdAt              DateTime        @default(now()) @map("created_at") @db.Timestamptz
   updatedAt              DateTime        @updatedAt @map("updated_at") @db.Timestamptz
   deletedAt              DateTime?       @map("deleted_at") @db.Timestamptz
@@ -304,6 +305,7 @@ model Transaction {
   bill                 Bill?
 
   @@unique([recurringTransactionId, scheduledFor])
+  @@unique([userId, idempotencyKey])
   @@index([userId, transactionDate])
   @@index([userId, walletId, transactionDate])
   @@index([userId, categoryId, transactionDate])
@@ -316,15 +318,18 @@ model Transfer {
   fromWalletId String    @map("from_wallet_id") @db.Uuid
   toWalletId   String    @map("to_wallet_id") @db.Uuid
   amount       Decimal   @db.Decimal(19, 4)
-  description  String?   @db.VarChar(255)
-  transferDate DateTime  @map("transfer_date") @db.Timestamptz
-  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz
-  deletedAt    DateTime? @map("deleted_at") @db.Timestamptz
+  description    String?   @db.VarChar(255)
+  transferDate   DateTime  @map("transfer_date") @db.Timestamptz
+  idempotencyKey String?   @map("idempotency_key") @db.VarChar(128)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz
 
   user       User   @relation(fields: [userId], references: [id], onDelete: Restrict)
   fromWallet Wallet @relation("TransferFromWallet", fields: [fromWalletId], references: [id], onDelete: Restrict)
   toWallet   Wallet @relation("TransferToWallet", fields: [toWalletId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, idempotencyKey])
 
   @@index([userId, transferDate])
   @@index([fromWalletId])
