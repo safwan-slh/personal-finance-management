@@ -5,7 +5,7 @@
 > **Project:** Personal Finance Management SaaS  
 > **Version:** 1.0  
 > **Status:** Active  
-> **Last Updated:** 2026-12-25
+> **Last Updated:** 2026-12-26
 
 ---
 
@@ -112,7 +112,7 @@ HANDOFF.md must not silently override the specifications in the documents above.
 | Phase 2 | Authentication & User Management (`TASK-059` – `TASK-082`) | COMPLETED |
 | Phase 3 | Core UI & Layout (`TASK-083` – `TASK-124`) | COMPLETED |
 | Phase 4 | Wallets & Categories (`TASK-125` – `TASK-149`) | COMPLETED |
-| Phase 5 | Transactions & Transfers (`TASK-150` – `TASK-199`) | NOT STARTED |
+| Phase 5 | Transactions & Transfers (`TASK-150` – `TASK-193`; `TASK-194` – `TASK-199` deferred) | COMPLETED (on `feature/transactions`) |
 | Phase 6–10 | Dashboard, Budgets, Analytics, Automation, SaaS | NOT STARTED |
 
 ### Status Definitions
@@ -127,36 +127,34 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 ## 5. Active Feature (Next Up)
 
-**Feature ID:** Phase 5 (`TASK-150` – `TASK-199`)
+**Feature ID:** Phase 6 (`TASK-200` – `TASK-216`)
 
-**Feature Name:** Transactions & Transfers
+**Feature Name:** Dashboard
 
-**Development Chat:** Next new chat session (after merging `fix/auth-redirect-and-cache-config` into `develop`)
+**Development Chat:** Next new chat session (after merging `feature/transactions` into `develop`)
 
 **Status:** NOT STARTED
 
-**Priority:** P0 (Critical)
+**Priority:** P1 (High)
 
 ### Objective
 
-Implement full CRUD APIs & UI for Income/Expense Transactions, Atomic Wallet-to-Wallet Transfers, filtering/search/pagination, idempotency protection, and Transaction Attachments.
+Build the Dashboard Overview APIs and UI widgets (Total Balance, Income/Expense/Net Cash Flow summary cards, Recharts Cash Flow & Expense Category charts, Recent Transactions, Wallet Overview, and Date Range Filter) using pure shadcn/ui design tokens (`docs/DESIGN.md` v2.0).
 
 ### Scope
 
 **Included:**
-- Transaction Service & API (`GET/POST /api/v1/transactions`, `GET/PATCH/DELETE /api/v1/transactions/[id]`, filtering, pagination, sorting, search, idempotency)
-- Transfer Service & API (`GET/POST /api/v1/transfers`, `GET/DELETE /api/v1/transfers/[id]`, atomic `withTransaction`, same-currency validation)
-- Transactions & Transfers UI (`/transactions`)
-- Transaction Attachments (if S3 storage is configured)
+- Dashboard APIs (`/api/v1/dashboard/summary`, `cash-flow`, `recent-transactions`, `expense-breakdown`, `budget-overview`, `savings-overview`)
+- Dashboard UI (`/dashboard`) with Recharts & Date Range Filter
 
 **Not Included:**
-- Dashboard analytics & charts (Phase 6)
+- Transaction Attachments (`TASK-194` – `TASK-199`) — deferred until S3/Blob storage is configured
 
 ### Dependencies
 
-- Phase 4 Wallets & Categories APIs & balance calculation — **Merged into `develop` (`a1ce7ba`)**
-- Auth redirect fix, `next.config.ts` fix, and Pure shadcn/ui `radix-rhea` (`b27GcrRo`) design system — **Ready on `fix/auth-redirect-and-cache-config` (`000210b`)**
-- Phase 1–3 Auth, Prisma schema, shadcn/ui layout — **Ready**
+- Phase 5 Transactions & Transfers APIs, atomic transfer service, and `/transactions` UI — **Ready on `feature/transactions`**
+- Phase 4 Wallets & Categories — **Merged into `develop` (`a1ce7ba`)**
+- Pure shadcn/ui `radix-rhea` (`b27GcrRo`) design system — **Merged into `develop` (`a579e3a`)**
 
 ### Acceptance Criteria
 
@@ -188,13 +186,19 @@ Implement full CRUD APIs & UI for Income/Expense Transactions, Atomic Wallet-to-
   - Installed `next-themes` + 20 official shadcn/ui primitives + `AppProviders`, shared pattern components, responsive Dashboard Layout, upgraded Auth & Settings UI, added 6 core page shells, and navigation unit tests
 - **Phase 4 (Merged into `develop` @ `a1ce7ba`):**
   - Implemented Wallet & Category constants, Zod schemas, services (Decimal balance formula, batch `groupBy`, atomic `isDefault`, IDOR `404`, system category `403`, safe archive/deactivation), 12 REST API endpoints, `/wallets`, `/wallets/[id]`, `/categories` UI, and 21 new unit tests (68/68 total)
-- **Post-Phase 4 Fixes & Design System Overhaul (On branch `fix/auth-redirect-and-cache-config`):**
-  - Commit `f76a171`: Removed `cacheComponents: true` / `partialPrefetching: true` from `next.config.ts` (fixed Next.js 16 `Could not validate 'instant'` / stuck loading on dynamic routes), and moved guest-only `/sign-in` redirect from `src/proxy.ts` to `src/app/(auth)/layout.tsx` (fixed stale-cookie infinite redirect loop)
-  - Commit `000210b`: Migrated entire app & `docs/DESIGN.md` (v2.0) to **pure shadcn/ui design tokens only** using `npx shadcn@latest init --preset b27GcrRo --base radix --template next` (`radix-rhea`, `neutral` OKLCH); removed all legacy custom CSS variables; kept `sonner` as the official Radix toast component
+- **Post-Phase 4 Fixes & Design System Overhaul (Merged into `develop` @ `a579e3a`):**
+  - Commit `f76a171`: Removed `cacheComponents: true` / `partialPrefetching: true` from `next.config.ts` and moved guest-only `/sign-in` redirect from `src/proxy.ts` to `src/app/(auth)/layout.tsx`
+  - Commit `000210b`: Migrated entire app & `docs/DESIGN.md` (v2.0) to **pure shadcn/ui design tokens only** (`radix-rhea`, preset `b27GcrRo`)
+- **Phase 5 — Transactions & Transfers (On branch `feature/transactions`):**
+  - Commit `232913a`: Added Prisma migration `20261225124500_add_idempotency_keys` (`idempotency_key` + `UNIQUE(user_id, idempotency_key)` on `transactions` & `transfers`, applied to Neon), Transaction Zod schemas, `transaction.service.ts`, and `/api/v1/transactions` CRUD APIs
+  - Commit `ce740c2`: Added Transfer Zod schemas, atomic `transfer.service.ts` (`withTransaction`, same-currency, ownership `404`, idempotency, soft-delete reversal), and `/api/v1/transfers` APIs
+  - Commit `7d3b2aa`: Built `/transactions` UI (`TransactionsWorkspace`, `TransactionFiltersBar`, `TransactionListSection`, `TransactionFormDialog`, `TransferFormDialog` with live Decimal preview & 2-step confirmation, `TransferHistorySection`) using pure shadcn/ui design tokens
+  - Commit 4: Added 20 new unit tests (validation, service security/idempotency, and Phase 5 Critical Financial Balance Flow; 15 files, 88/88 passing) and updated `docs/TASKS.md` + `HANDOFF.md`
+  - Note: Transaction Attachments (`TASK-194` – `TASK-199`) deferred until S3/Blob storage is configured
 
 ### In Progress
 
-- Ready to merge `fix/auth-redirect-and-cache-config` into `develop`, then start Phase 5 (`feature/transactions`) in a new chat session.
+- Ready to review Commit 4 on `feature/transactions`, merge into `develop`, and start Phase 6 (Dashboard).
 
 ### Not Started
 
@@ -309,7 +313,7 @@ npm run db:seed
 |---|---|---|
 | TypeScript (`npx tsc --noEmit`) | PASS | 0 errors |
 | ESLint (`npm run lint`) | PASS | 0 errors/warnings |
-| Unit Tests (`npm run test`) | PASS | 12 test files, 68/68 tests passed |
+| Unit Tests (`npm run test`) | PASS | 15 test files, 88/88 tests passed |
 | Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (21/21 routes + Proxy) |
 | Prisma Validate & Generate | PASS | Prisma v7.10.1 |
 | Prisma Migrate & Seed (Neon) | PASS | `20261225063716_init` applied; seed verified idempotent (2 runs) |
@@ -340,7 +344,8 @@ Full CRUD APIs and UI for Income/Expense Transactions and Atomic Wallet-to-Walle
 | 2026-12-25 | Phase 2 — Authentication & User Management | COMPLETED | Implemented Better Auth (UUID + Neon Prisma), Next.js 16 `proxy.ts`, server session guards, `/api/v1/users/me` + `/preferences` APIs, Auth & Settings UI, 44 unit tests, and live Neon smoke test; merged into `develop` (`9e95b7d`). |
 | 2026-12-25 | Phase 3 — Core UI & Layout | COMPLETED | Installed 20 shadcn/ui primitives + `next-themes`, built shared pattern components, responsive Dashboard Layout, upgraded Auth/Settings UI, added 6 core page shells, and merged into `develop` (`a4d6ef3`). |
 | 2026-12-25 | Phase 4 — Wallets & Categories | COMPLETED | Implemented Wallet & Category services, 12 REST API endpoints, `/wallets`, `/wallets/[id]`, `/categories` UI, and 21 new unit tests (68/68 total); merged into `develop` (`a1ce7ba`). |
-| 2026-12-25 | Auth Fix & Pure shadcn Design System | COMPLETED | Fixed Next.js 16 `cacheComponents` error & stale-cookie `/sign-in` redirect loop (`f76a171`) and migrated entire app + `docs/DESIGN.md` v2.0 to pure shadcn/ui `radix-rhea` preset `b27GcrRo` tokens (`000210b`) on `fix/auth-redirect-and-cache-config`. |
+| 2026-12-25 | Auth Fix & Pure shadcn Design System | COMPLETED | Fixed Next.js 16 `cacheComponents` error & stale-cookie `/sign-in` redirect loop (`f76a171`) and migrated entire app + `docs/DESIGN.md` v2.0 to pure shadcn/ui `radix-rhea` preset `b27GcrRo` tokens (`000210b`); merged into `develop` (`a579e3a`). |
+| 2026-12-26 | Phase 5 — Transactions & Transfers | COMPLETED | Applied `20261225124500_add_idempotency_keys` migration to Neon, implemented Transaction & atomic Transfer services/APIs with idempotency, built `/transactions` UI with pure shadcn tokens, and added 20 unit tests (88/88 total) on `feature/transactions`. (`TASK-194`–`TASK-199` deferred until storage is configured.) |
 
 Avoid storing full chat transcripts here.
 
