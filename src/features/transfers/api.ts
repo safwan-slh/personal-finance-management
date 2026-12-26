@@ -1,0 +1,93 @@
+import type { PaginationMeta } from "@/lib/api-response";
+import type { CreateTransferInput } from "@/lib/validations/transfer";
+import type { TransferDto } from "@/server/services/transfer.service";
+
+interface ApiResponseEnvelope<T, M = PaginationMeta | null> {
+  success: boolean;
+  data?: T;
+  meta?: M;
+  error?: {
+    code: string;
+    message: string;
+    details?: Array<{ field?: string; message: string }>;
+  };
+}
+
+async function parseApiResponse<T, M = PaginationMeta | null>(
+  response: Response
+): Promise<{ data: T; meta: M }> {
+  const json = (await response.json()) as ApiResponseEnvelope<T, M>;
+  if (!response.ok || !json.success || json.data === undefined) {
+    throw new Error(
+      json.error?.message || "เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์"
+    );
+  }
+  return {
+    data: json.data,
+    meta: (json.meta ?? null) as M,
+  };
+}
+
+export interface FetchTransfersParams {
+  page?: number;
+  limit?: number;
+  walletId?: string;
+  startDate?: string;
+  endDate?: string;
+  search?: string;
+  sortBy?: "transferDate" | "amount" | "createdAt";
+  sortOrder?: "asc" | "desc";
+}
+
+export async function fetchTransfers(
+  params?: FetchTransfersParams
+): Promise<{ items: TransferDto[]; meta: PaginationMeta }> {
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set("page", String(params.page));
+  if (params?.limit) searchParams.set("limit", String(params.limit));
+  if (params?.walletId) searchParams.set("walletId", params.walletId);
+  if (params?.startDate) searchParams.set("startDate", params.startDate);
+  if (params?.endDate) searchParams.set("endDate", params.endDate);
+  if (params?.search) searchParams.set("search", params.search);
+  if (params?.sortBy) searchParams.set("sortBy", params.sortBy);
+  if (params?.sortOrder) searchParams.set("sortOrder", params.sortOrder);
+
+  const query = searchParams.toString();
+  const res = await fetch(`/api/v1/transfers${query ? `?${query}` : ""}`, {
+    cache: "no-store",
+  });
+  const { data, meta } = await parseApiResponse<TransferDto[], PaginationMeta>(
+    res
+  );
+  return { items: data, meta };
+}
+
+export async function createTransferApi(
+  payload: CreateTransferInput,
+  idempotencyKey?: string
+): Promise<TransferDto> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (idempotencyKey) {
+    headers["Idempotency-Key"] = idempotencyKey;
+  }
+
+  const res = await fetch("/api/v1/transfers", {
+    method: "POST",
+    headers,
+    body: JSON.stringify(payload),
+  });
+  const { data } = await parseApiResponse<TransferDto>(res);
+  return data;
+}
+
+export async function deleteTransferApi(
+  id: string
+): Promise<{ id: string; deleted: true }> {
+  const res = await fetch(`/api/v1/transfers/${id}`, {
+    method: "DELETE",
+  });
+  const { data } = await parseApiResponse<{ id: string; deleted: true }>(res);
+  return data;
+}
