@@ -621,37 +621,37 @@ Expected Source Balance = 12,000
 
 ## 9.1 Dashboard API
 
-- [ ] TASK-200 สร้าง GET `/api/v1/dashboard/summary`
-- [ ] TASK-201 สร้าง GET `/api/v1/dashboard/cash-flow`
-- [ ] TASK-202 สร้าง GET `/api/v1/dashboard/recent-transactions`
-- [ ] TASK-203 สร้าง GET `/api/v1/dashboard/expense-breakdown`
-- [ ] TASK-204 สร้าง GET `/api/v1/dashboard/budget-overview`
-- [ ] TASK-205 สร้าง GET `/api/v1/dashboard/savings-overview`
+- [x] TASK-200 สร้าง GET `/api/v1/dashboard/summary`
+- [x] TASK-201 สร้าง GET `/api/v1/dashboard/cash-flow`
+- [x] TASK-202 สร้าง GET `/api/v1/dashboard/recent-transactions`
+- [x] TASK-203 สร้าง GET `/api/v1/dashboard/expense-breakdown`
+- [x] TASK-204 สร้าง GET `/api/v1/dashboard/budget-overview`
+- [x] TASK-205 สร้าง GET `/api/v1/dashboard/savings-overview`
 
 ## 9.2 Dashboard UI
 
-- [ ] TASK-206 สร้าง Total Balance Card
-- [ ] TASK-207 สร้าง Income Summary Card
-- [ ] TASK-208 สร้าง Expense Summary Card
-- [ ] TASK-209 สร้าง Net Cash Flow Card
-- [ ] TASK-210 สร้าง Income vs Expense Chart
-- [ ] TASK-211 สร้าง Expense Category Chart
-- [ ] TASK-212 สร้าง Recent Transactions
-- [ ] TASK-213 สร้าง Wallet Overview
-- [ ] TASK-214 สร้าง Budget Overview Widget
-- [ ] TASK-215 สร้าง Savings Overview Widget
-- [ ] TASK-216 สร้าง Date Range Filter
+- [x] TASK-206 สร้าง Total Balance Card
+- [x] TASK-207 สร้าง Income Summary Card
+- [x] TASK-208 สร้าง Expense Summary Card
+- [x] TASK-209 สร้าง Net Cash Flow Card
+- [x] TASK-210 สร้าง Income vs Expense Chart
+- [x] TASK-211 สร้าง Expense Category Chart
+- [x] TASK-212 สร้าง Recent Transactions
+- [x] TASK-213 สร้าง Wallet Overview
+- [x] TASK-214 สร้าง Budget Overview Widget
+- [x] TASK-215 สร้าง Savings Overview Widget
+- [x] TASK-216 สร้าง Date Range Filter
 
 ### Acceptance Criteria
 
-- [ ] Dashboard แสดงยอดเงินถูกต้อง
-- [ ] รายรับและรายจ่ายแยกกันชัดเจน
-- [ ] Transfer ไม่กระทบยอดรายรับ/รายจ่าย
-- [ ] Chart แสดงข้อมูลถูกต้อง
-- [ ] Recent Transactions เรียงตามวันที่
-- [ ] Date Filter ทำงาน
-- [ ] Dashboard ไม่แสดงข้อมูลของ User คนอื่น
-- [ ] Dashboard รองรับ Responsive
+- [x] Dashboard แสดงยอดเงินถูกต้อง
+- [x] รายรับและรายจ่ายแยกกันชัดเจน
+- [x] Transfer ไม่กระทบยอดรายรับ/รายจ่าย
+- [x] Chart แสดงข้อมูลถูกต้อง
+- [x] Recent Transactions เรียงตามวันที่
+- [x] Date Filter ทำงาน
+- [x] Dashboard ไม่แสดงข้อมูลของ User คนอื่น
+- [x] Dashboard รองรับ Responsive
 
 ---
 
