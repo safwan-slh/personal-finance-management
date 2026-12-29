@@ -1,0 +1,35 @@
+import { apiCreated, apiSuccess } from "@/lib/api-response";
+import { handleApiError } from "@/lib/api-error";
+import { parseJsonBody, parseSearchParams } from "@/lib/validations/common";
+import {
+  createBudgetSchema,
+  listBudgetsQuerySchema,
+} from "@/lib/validations/budget";
+import { requireSession } from "@/server/auth/session";
+import { createBudget, listBudgets } from "@/server/services/budget.service";
+
+export async function GET(request: Request) {
+  try {
+    const user = await requireSession();
+    const { searchParams } = new URL(request.url);
+    const query = parseSearchParams(searchParams, listBudgetsQuerySchema);
+    const items = await listBudgets(user.id, query);
+    return apiSuccess(items);
+  } catch (error) {
+    return handleApiError(error, { operation: "GET /api/v1/budgets" });
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const user = await requireSession();
+    const body = await parseJsonBody(request, createBudgetSchema);
+    const budget = await createBudget(user.id, body, {
+      ipAddress: request.headers.get("x-forwarded-for"),
+      userAgent: request.headers.get("user-agent"),
+    });
+    return apiCreated(budget);
+  } catch (error) {
+    return handleApiError(error, { operation: "POST /api/v1/budgets" });
+  }
+}
