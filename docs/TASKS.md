@@ -665,62 +665,62 @@ Expected Source Balance = 12,000
 
 ## 10.1 Budgets API
 
-- [ ] TASK-217 สร้าง GET `/api/v1/budgets`
-- [ ] TASK-218 สร้าง GET `/api/v1/budgets/{id}`
-- [ ] TASK-219 สร้าง POST `/api/v1/budgets`
-- [ ] TASK-220 สร้าง PATCH `/api/v1/budgets/{id}`
-- [ ] TASK-221 สร้าง DELETE `/api/v1/budgets/{id}`
-- [ ] TASK-222 สร้าง GET `/api/v1/budgets/{id}/summary`
-- [ ] TASK-223 สร้าง Budget Calculation Service
-- [ ] TASK-224 สร้าง Budget Alert Logic
+- [x] TASK-217 สร้าง GET `/api/v1/budgets`
+- [x] TASK-218 สร้าง GET `/api/v1/budgets/{id}`
+- [x] TASK-219 สร้าง POST `/api/v1/budgets`
+- [x] TASK-220 สร้าง PATCH `/api/v1/budgets/{id}`
+- [x] TASK-221 สร้าง DELETE `/api/v1/budgets/{id}`
+- [x] TASK-222 สร้าง GET `/api/v1/budgets/{id}/summary`
+- [x] TASK-223 สร้าง Budget Calculation Service
+- [x] TASK-224 สร้าง Budget Alert Logic
 
 ## 10.2 Budgets UI
 
-- [ ] TASK-225 สร้าง Budget Overview
-- [ ] TASK-226 สร้าง Budget Card
-- [ ] TASK-227 สร้าง Budget Progress Bar
-- [ ] TASK-228 สร้าง Add Budget Form
-- [ ] TASK-229 สร้าง Edit Budget Form
-- [ ] TASK-230 สร้าง Budget Category Selector
-- [ ] TASK-231 สร้าง Budget Details Page
-- [ ] TASK-232 สร้าง Budget Alert Display
+- [x] TASK-225 สร้าง Budget Overview
+- [x] TASK-226 สร้าง Budget Card
+- [x] TASK-227 สร้าง Budget Progress Bar
+- [x] TASK-228 สร้าง Add Budget Form
+- [x] TASK-229 สร้าง Edit Budget Form
+- [x] TASK-230 สร้าง Budget Category Selector
+- [x] TASK-231 สร้าง Budget Details Page
+- [x] TASK-232 สร้าง Budget Alert Display
 
 ## 10.3 Savings Goals API
 
-- [ ] TASK-233 สร้าง GET `/api/v1/savings-goals`
-- [ ] TASK-234 สร้าง GET `/api/v1/savings-goals/{id}`
-- [ ] TASK-235 สร้าง POST `/api/v1/savings-goals`
-- [ ] TASK-236 สร้าง PATCH `/api/v1/savings-goals/{id}`
-- [ ] TASK-237 สร้าง DELETE `/api/v1/savings-goals/{id}`
-- [ ] TASK-238 สร้าง GET `/api/v1/savings-goals/{id}/contributions`
-- [ ] TASK-239 สร้าง POST `/api/v1/savings-goals/{id}/contributions`
-- [ ] TASK-240 สร้าง DELETE `/api/v1/savings-goals/{id}/contributions/{contributionId}`
-- [ ] TASK-241 สร้าง Savings Contribution Service
-- [ ] TASK-242 สร้าง Savings Progress Calculation
+- [x] TASK-233 สร้าง GET `/api/v1/savings-goals`
+- [x] TASK-234 สร้าง GET `/api/v1/savings-goals/{id}`
+- [x] TASK-235 สร้าง POST `/api/v1/savings-goals`
+- [x] TASK-236 สร้าง PATCH `/api/v1/savings-goals/{id}`
+- [x] TASK-237 สร้าง DELETE `/api/v1/savings-goals/{id}`
+- [x] TASK-238 สร้าง GET `/api/v1/savings-goals/{id}/contributions`
+- [x] TASK-239 สร้าง POST `/api/v1/savings-goals/{id}/contributions`
+- [x] TASK-240 สร้าง DELETE `/api/v1/savings-goals/{id}/contributions/{contributionId}`
+- [x] TASK-241 สร้าง Savings Contribution Service
+- [x] TASK-242 สร้าง Savings Progress Calculation
 
 ## 10.4 Savings UI
 
-- [ ] TASK-243 สร้าง Savings Goals Overview
-- [ ] TASK-244 สร้าง Savings Goal Card
-- [ ] TASK-245 สร้าง Add Savings Goal Form
-- [ ] TASK-246 สร้าง Edit Savings Goal Form
-- [ ] TASK-247 สร้าง Add Contribution Dialog
-- [ ] TASK-248 สร้าง Contribution History
-- [ ] TASK-249 สร้าง Savings Progress Bar
-- [ ] TASK-250 สร้าง Goal Details Page
+- [x] TASK-243 สร้าง Savings Goals Overview
+- [x] TASK-244 สร้าง Savings Goal Card
+- [x] TASK-245 สร้าง Add Savings Goal Form
+- [x] TASK-246 สร้าง Edit Savings Goal Form
+- [x] TASK-247 สร้าง Add Contribution Dialog
+- [x] TASK-248 สร้าง Contribution History
+- [x] TASK-249 สร้าง Savings Progress Bar
+- [x] TASK-250 สร้าง Goal Details Page
 
 ### Acceptance Criteria
 
-- [ ] User สร้าง Budget ได้
-- [ ] User แก้ไขและลบ Budget ได้
-- [ ] Budget คำนวณ Expense ถูกต้อง
-- [ ] Budget ไม่รวม Transfer
-- [ ] Budget Alert ทำงานตาม Threshold
-- [ ] User สร้าง Savings Goal ได้
-- [ ] User เพิ่ม Contribution ได้
-- [ ] Contribution History ถูกต้อง
-- [ ] Savings Contribution ไม่ถูกนับเป็น Expense โดยอัตโนมัติ
-- [ ] การย้อน Contribution ปรับยอดที่เกี่ยวข้องถูกต้อง
+- [x] User สร้าง Budget ได้
+- [x] User แก้ไขและลบ Budget ได้
+- [x] Budget คำนวณ Expense ถูกต้อง
+- [x] Budget ไม่รวม Transfer
+- [x] Budget Alert ทำงานตาม Threshold
+- [x] User สร้าง Savings Goal ได้
+- [x] User เพิ่ม Contribution ได้
+- [x] Contribution History ถูกต้อง
+- [x] Savings Contribution ไม่ถูกนับเป็น Expense โดยอัตโนมัติ
+- [x] การย้อน Contribution ปรับยอดที่เกี่ยวข้องถูกต้อง
 
 ---
 

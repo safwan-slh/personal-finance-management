@@ -5,7 +5,7 @@
 > **Project:** Personal Finance Management SaaS  
 > **Version:** 1.0  
 > **Status:** Active  
-> **Last Updated:** 2026-12-28
+> **Last Updated:** 2026-12-29
 
 ---
 
@@ -113,8 +113,9 @@ HANDOFF.md must not silently override the specifications in the documents above.
 | Phase 3 | Core UI & Layout (`TASK-083` – `TASK-124`) | COMPLETED |
 | Phase 4 | Wallets & Categories (`TASK-125` – `TASK-149`) | COMPLETED |
 | Phase 5 | Transactions & Transfers (`TASK-150` – `TASK-193`; `TASK-194` – `TASK-199` deferred) | COMPLETED |
-| Phase 6 | Dashboard (`TASK-200` – `TASK-216`) | COMPLETED (on `feature/dashboard`) |
-| Phase 7–10 | Budgets & Savings, Analytics, Automation, SaaS | NOT STARTED |
+| Phase 6 | Dashboard (`TASK-200` – `TASK-216`) | COMPLETED |
+| Phase 7 | Budgets & Savings Goals (`TASK-217` – `TASK-250`) | COMPLETED (on `feature/budgets-savings`) |
+| Phase 8–10 | Analytics & Reports, Automation, SaaS | NOT STARTED |
 
 ### Status Definitions
 
@@ -128,40 +129,41 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 ## 5. Active Feature (Next Up)
 
-**Feature ID:** Phase 7 (`TASK-217` – `TASK-250`)
+**Feature ID:** Phase 8 (`TASK-251` – `TASK-269`)
 
-**Feature Name:** Budgets & Savings Goals
+**Feature Name:** Analytics & Reports
 
-**Development Chat:** Next new chat session (after merging `feature/dashboard` into `develop`)
+**Development Chat:** Next new chat session (after merging `feature/budgets-savings` into `develop`)
 
 **Status:** NOT STARTED
 
-**Priority:** P1 (High)
+**Priority:** P2 (Medium)
 
 ### Objective
 
-Build Budgets CRUD + calculation/alert services & UI (`/budgets`) and Savings Goals + Contributions CRUD/reversal services & UI (`/savings`) using `Decimal` arithmetic, atomic transactions, and pure shadcn/ui design tokens (`docs/DESIGN.md` v2.0).
+Build Analytics APIs (`/api/v1/analytics/overview`, `income-expense`, `expenses-by-category`, `income-by-category`, `cash-flow`, `trends`), interactive `/analytics` UI charts & comparison selectors, and CSV Report Export scoped to the authenticated user.
 
 ### Scope
 
 **Included:**
-- Budgets APIs (`/api/v1/budgets`, `/api/v1/budgets/{id}`, `/api/v1/budgets/{id}/summary`) & `/budgets` UI
-- Savings Goals & Contributions APIs (`/api/v1/savings-goals`, `/contributions`) & `/savings` UI
+- Analytics REST APIs (`/api/v1/analytics/*`)
+- `/analytics` UI with Recharts, Period Selector, and Category Filter
+- CSV Report Export matching screen data
 
 **Not Included:**
 - Transaction Attachments (`TASK-194` – `TASK-199`) — deferred until S3/Blob storage is configured
 
 ### Dependencies
 
-- Phase 6 Dashboard — **Ready on `feature/dashboard`** (already includes Budget & Savings overview widgets wired to DB)
+- Phase 7 Budgets & Savings Goals — **Ready on `feature/budgets-savings`**
+- Phase 6 Dashboard — **Merged into `develop` (`c7a99c2`)**
 - Phase 5 Transactions & Transfers — **Merged into `develop` (`5fd5d06`)**
-- Phase 4 Wallets & Categories — **Merged into `develop` (`a1ce7ba`)**
 
 ### Acceptance Criteria
 
-- [ ] Users can create, edit, and delete Budgets with category scoping and alert thresholds
-- [ ] Budgets calculate eligible Expense spending accurately and exclude Transfers
-- [ ] Users can create Savings Goals, add Contributions (without counting as Expenses), and reverse Contributions atomically
+- [ ] Analytics compute from authoritative transaction records (excluding Transfers)
+- [ ] Period comparison and Category filters work with `Asia/Bangkok` timezone
+- [ ] CSV export matches displayed data and is strictly user-scoped
 - [ ] `tsc --noEmit`, `npm run lint`, `npm run test`, and `npm run build` pass
 
 ---
@@ -195,18 +197,23 @@ Build Budgets CRUD + calculation/alert services & UI (`/budgets`) and Savings Go
   - Commit `7d3b2aa`: Built `/transactions` UI (`TransactionsWorkspace`, `TransactionFiltersBar`, `TransactionListSection`, `TransactionFormDialog`, `TransferFormDialog` with live Decimal preview & 2-step confirmation, `TransferHistorySection`) using pure shadcn/ui design tokens
   - Commit `9f79aa0`: Added 20 new unit tests (validation, service security/idempotency, and Phase 5 Critical Financial Balance Flow; 15 files, 88/88 passing) and updated `docs/TASKS.md` + `HANDOFF.md`
   - Note: Transaction Attachments (`TASK-194` – `TASK-199`) deferred until S3/Blob storage is configured
-- **Phase 6 — Dashboard (On branch `feature/dashboard`):**
+- **Phase 6 — Dashboard (Merged into `develop` @ `c7a99c2`):**
   - Commit `93797e2`: Added Dashboard Zod query schemas (`src/lib/validations/dashboard.ts`), `dashboard.service.ts` (`Decimal` calculations, `Asia/Bangkok` timezone boundaries, Transfer exclusion, IDOR `404` wallet check), and 6 REST APIs (`/api/v1/dashboard/{summary,cash-flow,recent-transactions,expense-breakdown,budget-overview,savings-overview}`)
   - Commit `8619221`: Built interactive `/dashboard` UI (`DashboardWorkspace`, `DashboardDateFilter`, `DashboardSummaryCards`, Recharts `CashFlowChart` & `ExpenseCategoryChart`, `RecentTransactionsWidget`, `WalletOverviewWidget`, `BudgetOverviewWidget`, `SavingsOverviewWidget`) with server-loaded initial data and pure shadcn/ui tokens
-  - Commit 3: Added 14 new unit tests (`validations-dashboard.test.ts` + `dashboard-service.test.ts`; 17 files, 102/102 passing), verified `npm run build`, and updated `docs/TASKS.md` + `HANDOFF.md`
+  - Commit `592c67c`: Added 14 new unit tests (`validations-dashboard.test.ts` + `dashboard-service.test.ts`; 17 files, 102/102 passing), verified `npm run build`, and updated `docs/TASKS.md` + `HANDOFF.md`
+- **Phase 7 — Budgets & Savings Goals (On branch `feature/budgets-savings`):**
+  - Commit `f5f70e6`: Added Budget Zod schemas (`src/lib/validations/budget.ts`), `budget.service.ts` (`Decimal` expense calculation excluding transfers, `NORMAL`/`WARNING`/`EXCEEDED` alerts, EXPENSE-only category enforcement, IDOR `404`), and `/api/v1/budgets` + `/[id]` + `/[id]/summary` APIs
+  - Commit `fb42d88`: Built `/budgets` and `/budgets/[id]` UI (`BudgetsWorkspace`, `BudgetCard`, `BudgetFormDialog`, `BudgetDetailView`)
+  - Commit `90a8362`: Added Savings Zod schemas (`src/lib/validations/savings.ts`), atomic `savings.service.ts` (progress calculation, wallet ownership & currency check, withdrawal guard, auto `COMPLETED`/`ACTIVE` status sync, contribution reversal without creating Expense transactions), and `/api/v1/savings-goals` + `/contributions` APIs
+  - Commit 4: Built `/savings` and `/savings/[id]` UI (`SavingsWorkspace`, `SavingsGoalCard`, `SavingsGoalFormDialog`, `ContributionFormDialog`, `SavingsGoalDetailView`), added 13 unit tests (19 files, 115/115 passing), verified `npm run build`, and updated `docs/TASKS.md` + `HANDOFF.md`
 
 ### In Progress
 
-- Ready to review Commit 3 on `feature/dashboard`, merge into `develop`, and start Phase 7 (Budgets & Savings Goals).
+- Ready to review Commit 4 on `feature/budgets-savings`, merge into `develop`, and start Phase 8 (Analytics & Reports).
 
 ### Not Started
 
-- Phase 7 (Budgets & Savings Goals) onwards.
+- Phase 8 (Analytics & Reports) onwards.
 
 ### Files Created (Phase 0 & Phase 1)
 
@@ -317,8 +324,8 @@ npm run db:seed
 |---|---|---|
 | TypeScript (`npx tsc --noEmit`) | PASS | 0 errors |
 | ESLint (`npm run lint`) | PASS | 0 errors/warnings |
-| Unit Tests (`npm run test`) | PASS | 17 test files, 102/102 tests passed |
-| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (all routes + 6 Dashboard APIs) |
+| Unit Tests (`npm run test`) | PASS | 19 test files, 115/115 tests passed |
+| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (all routes incl. Budgets & Savings) |
 | Prisma Validate & Generate | PASS | Prisma v7.10.1 |
 | Prisma Migrate & Seed (Neon) | PASS | `20261225063716_init` applied; seed verified idempotent (2 runs) |
 | Integration / Live Smoke Test | PASS | Verified `/api/auth/ok`, Sign Up (UUID), `GET/PATCH/DELETE /api/v1/users/me`, `/preferences`, privilege escalation block (`400`), and post-delete rejection (`403`) against Neon |
@@ -350,7 +357,8 @@ Full CRUD APIs and UI for Income/Expense Transactions and Atomic Wallet-to-Walle
 | 2026-12-25 | Phase 4 — Wallets & Categories | COMPLETED | Implemented Wallet & Category services, 12 REST API endpoints, `/wallets`, `/wallets/[id]`, `/categories` UI, and 21 new unit tests (68/68 total); merged into `develop` (`a1ce7ba`). |
 | 2026-12-25 | Auth Fix & Pure shadcn Design System | COMPLETED | Fixed Next.js 16 `cacheComponents` error & stale-cookie `/sign-in` redirect loop (`f76a171`) and migrated entire app + `docs/DESIGN.md` v2.0 to pure shadcn/ui `radix-rhea` preset `b27GcrRo` tokens (`000210b`); merged into `develop` (`a579e3a`). |
 | 2026-12-26 | Phase 5 — Transactions & Transfers | COMPLETED | Applied `20261225124500_add_idempotency_keys` migration to Neon, implemented Transaction & atomic Transfer services/APIs with idempotency, built `/transactions` UI with pure shadcn tokens, and added 20 unit tests (88/88 total); merged into `develop` (`5fd5d06`). (`TASK-194`–`TASK-199` deferred until storage is configured.) |
-| 2026-12-28 | Phase 6 — Dashboard | COMPLETED | Implemented 6 Dashboard REST APIs & `dashboard.service.ts` (`Decimal` + `Asia/Bangkok` timezone + IDOR `404`), built interactive `/dashboard` UI with Recharts & Date/Wallet filters, and added 14 unit tests (102/102 total) on `feature/dashboard`. |
+| 2026-12-28 | Phase 6 — Dashboard | COMPLETED | Implemented 6 Dashboard REST APIs & `dashboard.service.ts` (`Decimal` + `Asia/Bangkok` timezone + IDOR `404`), built interactive `/dashboard` UI with Recharts & Date/Wallet filters, and added 14 unit tests (102/102 total); merged into `develop` (`c7a99c2`). |
+| 2026-12-29 | Phase 7 — Budgets & Savings Goals | COMPLETED | Implemented Budgets & Savings Goals/Contributions REST APIs and services (`Decimal`, atomic status sync & reversal, EXPENSE-only budget categories, non-expense savings contributions, IDOR `404`), built `/budgets`, `/budgets/[id]`, `/savings`, `/savings/[id]` UI, and added 13 unit tests (115/115 total) on `feature/budgets-savings`. |
 
 Avoid storing full chat transcripts here.
 
