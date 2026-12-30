@@ -98,7 +98,24 @@ export const analyticsTrendsQuerySchema = z
   })
   .refine(isValidDateRange, dateRangeError);
 
+export const analyticsReportTypeSchema = z.enum(
+  ["transactions", "summary", "categories"],
+  {
+    error: "ประเภทรายงานต้องเป็น transactions, summary หรือ categories",
+  }
+);
+
+export const analyticsExportQuerySchema = z
+  .object({
+    ...analyticsBaseFields,
+    reportType: analyticsReportTypeSchema.default("transactions"),
+    period: analyticsPeriodSchema.optional(),
+    year: optionalYearSchema,
+  })
+  .refine(isValidDateRange, dateRangeError);
+
 export type AnalyticsPeriod = z.infer<typeof analyticsPeriodSchema>;
+export type AnalyticsReportType = z.infer<typeof analyticsReportTypeSchema>;
 export type AnalyticsOverviewQuery = z.infer<typeof analyticsOverviewQuerySchema>;
 export type AnalyticsIncomeExpenseQuery = z.infer<
   typeof analyticsIncomeExpenseQuerySchema
@@ -108,3 +125,4 @@ export type AnalyticsCategoryBreakdownQuery = z.infer<
 >;
 export type AnalyticsCashFlowQuery = z.infer<typeof analyticsCashFlowQuerySchema>;
 export type AnalyticsTrendsQuery = z.infer<typeof analyticsTrendsQuerySchema>;
+export type AnalyticsExportQuery = z.infer<typeof analyticsExportQuerySchema>;
