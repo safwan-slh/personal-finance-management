@@ -5,7 +5,7 @@
 > **Project:** Personal Finance Management SaaS  
 > **Version:** 1.0  
 > **Status:** Active  
-> **Last Updated:** 2026-12-29
+> **Last Updated:** 2026-12-30
 
 ---
 
@@ -114,8 +114,9 @@ HANDOFF.md must not silently override the specifications in the documents above.
 | Phase 4 | Wallets & Categories (`TASK-125` – `TASK-149`) | COMPLETED |
 | Phase 5 | Transactions & Transfers (`TASK-150` – `TASK-193`; `TASK-194` – `TASK-199` deferred) | COMPLETED |
 | Phase 6 | Dashboard (`TASK-200` – `TASK-216`) | COMPLETED |
-| Phase 7 | Budgets & Savings Goals (`TASK-217` – `TASK-250`) | COMPLETED (on `feature/budgets-savings`) |
-| Phase 8–10 | Analytics & Reports, Automation, SaaS | NOT STARTED |
+| Phase 7 | Budgets & Savings Goals (`TASK-217` – `TASK-250`) | COMPLETED |
+| Phase 8 | Analytics & Reports (`TASK-251` – `TASK-269`; Excel/PDF deferred) | COMPLETED (on `feature/analytics-reports`) |
+| Phase 9–10 | Recurring, Bills, Notifications & SaaS | NOT STARTED |
 
 ### Status Definitions
 
@@ -129,11 +130,11 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 ## 5. Active Feature (Next Up)
 
-**Feature ID:** Phase 8 (`TASK-251` – `TASK-269`)
+**Feature ID:** Phase 9 (`TASK-270` – `TASK-300`)
 
-**Feature Name:** Analytics & Reports
+**Feature Name:** Recurring Transactions, Bills & Notifications
 
-**Development Chat:** Next new chat session (after merging `feature/budgets-savings` into `develop`)
+**Development Chat:** Next new chat session (after merging `feature/analytics-reports` into `develop`)
 
 **Status:** NOT STARTED
 
@@ -141,29 +142,31 @@ HANDOFF.md must not silently override the specifications in the documents above.
 
 ### Objective
 
-Build Analytics APIs (`/api/v1/analytics/overview`, `income-expense`, `expenses-by-category`, `income-by-category`, `cash-flow`, `trends`), interactive `/analytics` UI charts & comparison selectors, and CSV Report Export scoped to the authenticated user.
+Implement Recurring Transactions (CRUD + idempotent scheduled generation), Bills management (CRUD + atomic bill payment creating Expense transactions), and In-App Notifications (`/api/v1/notifications`).
 
 ### Scope
 
 **Included:**
-- Analytics REST APIs (`/api/v1/analytics/*`)
-- `/analytics` UI with Recharts, Period Selector, and Category Filter
-- CSV Report Export matching screen data
+- Recurring Transactions API, Scheduler/Idempotency, and UI
+- Bills API, Atomic Payment Workflow, and UI
+- Notifications API and UI
 
 **Not Included:**
 - Transaction Attachments (`TASK-194` – `TASK-199`) — deferred until S3/Blob storage is configured
+- Excel / PDF Report Exports (`TASK-267` – `TASK-268`) — deferred as Future Enhancements per `USER-FLOW.md`
 
 ### Dependencies
 
-- Phase 7 Budgets & Savings Goals — **Ready on `feature/budgets-savings`**
+- Phase 8 Analytics & Reports — **Ready on `feature/analytics-reports`**
+- Phase 7 Budgets & Savings Goals — **Merged into `develop`**
 - Phase 6 Dashboard — **Merged into `develop` (`c7a99c2`)**
 - Phase 5 Transactions & Transfers — **Merged into `develop` (`5fd5d06`)**
 
 ### Acceptance Criteria
 
-- [ ] Analytics compute from authoritative transaction records (excluding Transfers)
-- [ ] Period comparison and Category filters work with `Asia/Bangkok` timezone
-- [ ] CSV export matches displayed data and is strictly user-scoped
+- [ ] Recurring job is idempotent and prevents duplicate transactions (`@@unique([recurringTransactionId, scheduledFor])`)
+- [ ] Bill payment creates an Expense transaction atomically and prevents double payment
+- [ ] Notifications are strictly user-scoped and support read/unread state
 - [ ] `tsc --noEmit`, `npm run lint`, `npm run test`, and `npm run build` pass
 
 ---
@@ -201,19 +204,24 @@ Build Analytics APIs (`/api/v1/analytics/overview`, `income-expense`, `expenses-
   - Commit `93797e2`: Added Dashboard Zod query schemas (`src/lib/validations/dashboard.ts`), `dashboard.service.ts` (`Decimal` calculations, `Asia/Bangkok` timezone boundaries, Transfer exclusion, IDOR `404` wallet check), and 6 REST APIs (`/api/v1/dashboard/{summary,cash-flow,recent-transactions,expense-breakdown,budget-overview,savings-overview}`)
   - Commit `8619221`: Built interactive `/dashboard` UI (`DashboardWorkspace`, `DashboardDateFilter`, `DashboardSummaryCards`, Recharts `CashFlowChart` & `ExpenseCategoryChart`, `RecentTransactionsWidget`, `WalletOverviewWidget`, `BudgetOverviewWidget`, `SavingsOverviewWidget`) with server-loaded initial data and pure shadcn/ui tokens
   - Commit `592c67c`: Added 14 new unit tests (`validations-dashboard.test.ts` + `dashboard-service.test.ts`; 17 files, 102/102 passing), verified `npm run build`, and updated `docs/TASKS.md` + `HANDOFF.md`
-- **Phase 7 — Budgets & Savings Goals (On branch `feature/budgets-savings`):**
+- **Phase 7 — Budgets & Savings Goals (Merged into `develop`):**
   - Commit `f5f70e6`: Added Budget Zod schemas (`src/lib/validations/budget.ts`), `budget.service.ts` (`Decimal` expense calculation excluding transfers, `NORMAL`/`WARNING`/`EXCEEDED` alerts, EXPENSE-only category enforcement, IDOR `404`), and `/api/v1/budgets` + `/[id]` + `/[id]/summary` APIs
   - Commit `fb42d88`: Built `/budgets` and `/budgets/[id]` UI (`BudgetsWorkspace`, `BudgetCard`, `BudgetFormDialog`, `BudgetDetailView`)
   - Commit `90a8362`: Added Savings Zod schemas (`src/lib/validations/savings.ts`), atomic `savings.service.ts` (progress calculation, wallet ownership & currency check, withdrawal guard, auto `COMPLETED`/`ACTIVE` status sync, contribution reversal without creating Expense transactions), and `/api/v1/savings-goals` + `/contributions` APIs
-  - Commit 4: Built `/savings` and `/savings/[id]` UI (`SavingsWorkspace`, `SavingsGoalCard`, `SavingsGoalFormDialog`, `ContributionFormDialog`, `SavingsGoalDetailView`), added 13 unit tests (19 files, 115/115 passing), verified `npm run build`, and updated `docs/TASKS.md` + `HANDOFF.md`
+  - Built `/savings` and `/savings/[id]` UI (`SavingsWorkspace`, `SavingsGoalCard`, `SavingsGoalFormDialog`, `ContributionFormDialog`, `SavingsGoalDetailView`), added 13 unit tests (19 files, 115/115 passing), verified `npm run build`, and merged into `develop`
+- **Phase 8 — Analytics & Reports (On branch `feature/analytics-reports`):**
+  - Commit `276958f`: Added Analytics Zod query schemas (`src/lib/validations/analytics.ts`), `analytics.service.ts` (`Decimal` precision, `Asia/Bangkok` timezone, currency isolation, Transfer exclusion, Previous Period Comparison, Cumulative Cash Flow, IDOR `404`), and 6 REST APIs (`/api/v1/analytics/{overview,income-expense,expenses-by-category,income-by-category,cash-flow,trends}`)
+  - Commit `b7f74b6`: Added CSV Report Export (`src/server/services/report.service.ts`, `GET /api/v1/analytics/export` with UTF-8 BOM, CSV formula injection protection, and user scoping) and built interactive `/analytics` UI (`AnalyticsWorkspace`, `AnalyticsFilterBar`, `AnalyticsOverviewCards`, `IncomeExpenseCharts`, `CategoryBreakdownChart`, `CashFlowTrendChart`, `TrendComparisonCard`)
+  - Commit 3: Added 15 new unit tests (`validations-analytics.test.ts`, `analytics-service.test.ts`, `report-service.test.ts`; 22 files, 130/130 passing), verified `npm run build`, and updated `docs/TASKS.md` + `HANDOFF.md`
+  - Note: Excel & PDF Exports (`TASK-267`, `TASK-268`) deferred as Future Enhancements per `USER-FLOW.md`
 
 ### In Progress
 
-- Ready to review Commit 4 on `feature/budgets-savings`, merge into `develop`, and start Phase 8 (Analytics & Reports).
+- Ready to review Commit 3 on `feature/analytics-reports`, merge into `develop`, and start Phase 9 (Recurring Transactions, Bills & Notifications).
 
 ### Not Started
 
-- Phase 8 (Analytics & Reports) onwards.
+- Phase 9 (Recurring Transactions, Bills & Notifications) onwards.
 
 ### Files Created (Phase 0 & Phase 1)
 
@@ -324,8 +332,8 @@ npm run db:seed
 |---|---|---|
 | TypeScript (`npx tsc --noEmit`) | PASS | 0 errors |
 | ESLint (`npm run lint`) | PASS | 0 errors/warnings |
-| Unit Tests (`npm run test`) | PASS | 19 test files, 115/115 tests passed |
-| Production Build (`npm run build`) | PASS | Next.js 16.5.3 Turbopack compiled cleanly (all routes incl. Budgets & Savings) |
+| Unit Tests (`npm run test`) | PASS | 22 test files, 130/130 tests passed |
+| Production Build (`npx next build --webpack`) | PASS | Next.js 16.5.3 compiled cleanly (all 38 routes incl. `/analytics` & 7 `/api/v1/analytics/*` routes) |
 | Prisma Validate & Generate | PASS | Prisma v7.10.1 |
 | Prisma Migrate & Seed (Neon) | PASS | `20261225063716_init` applied; seed verified idempotent (2 runs) |
 | Integration / Live Smoke Test | PASS | Verified `/api/auth/ok`, Sign Up (UUID), `GET/PATCH/DELETE /api/v1/users/me`, `/preferences`, privilege escalation block (`400`), and post-delete rejection (`403`) against Neon |
@@ -358,7 +366,8 @@ Full CRUD APIs and UI for Income/Expense Transactions and Atomic Wallet-to-Walle
 | 2026-12-25 | Auth Fix & Pure shadcn Design System | COMPLETED | Fixed Next.js 16 `cacheComponents` error & stale-cookie `/sign-in` redirect loop (`f76a171`) and migrated entire app + `docs/DESIGN.md` v2.0 to pure shadcn/ui `radix-rhea` preset `b27GcrRo` tokens (`000210b`); merged into `develop` (`a579e3a`). |
 | 2026-12-26 | Phase 5 — Transactions & Transfers | COMPLETED | Applied `20261225124500_add_idempotency_keys` migration to Neon, implemented Transaction & atomic Transfer services/APIs with idempotency, built `/transactions` UI with pure shadcn tokens, and added 20 unit tests (88/88 total); merged into `develop` (`5fd5d06`). (`TASK-194`–`TASK-199` deferred until storage is configured.) |
 | 2026-12-28 | Phase 6 — Dashboard | COMPLETED | Implemented 6 Dashboard REST APIs & `dashboard.service.ts` (`Decimal` + `Asia/Bangkok` timezone + IDOR `404`), built interactive `/dashboard` UI with Recharts & Date/Wallet filters, and added 14 unit tests (102/102 total); merged into `develop` (`c7a99c2`). |
-| 2026-12-29 | Phase 7 — Budgets & Savings Goals | COMPLETED | Implemented Budgets & Savings Goals/Contributions REST APIs and services (`Decimal`, atomic status sync & reversal, EXPENSE-only budget categories, non-expense savings contributions, IDOR `404`), built `/budgets`, `/budgets/[id]`, `/savings`, `/savings/[id]` UI, and added 13 unit tests (115/115 total) on `feature/budgets-savings`. |
+| 2026-12-29 | Phase 7 — Budgets & Savings Goals | COMPLETED | Implemented Budgets & Savings Goals/Contributions REST APIs and services (`Decimal`, atomic status sync & reversal, EXPENSE-only budget categories, non-expense savings contributions, IDOR `404`), built `/budgets`, `/budgets/[id]`, `/savings`, `/savings/[id]` UI, and added 13 unit tests (115/115 total); merged into `develop`. |
+| 2026-12-30 | Phase 8 — Analytics & Reports | COMPLETED | Implemented 6 Analytics REST APIs, `analytics.service.ts` (`Decimal`, `Asia/Bangkok` timezone, currency isolation, Transfer exclusion, previous-period comparison, IDOR `404`), CSV Report Export API (`report.service.ts` with UTF-8 BOM & formula-injection protection), interactive `/analytics` UI with Recharts & filters, and 15 unit tests (130/130 total) on `feature/analytics-reports`. |
 
 Avoid storing full chat transcripts here.
 

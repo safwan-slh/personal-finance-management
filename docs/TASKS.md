@@ -734,42 +734,42 @@ Expected Source Balance = 12,000
 
 ## 11.1 Analytics API
 
-- [ ] TASK-251 สร้าง GET `/api/v1/analytics/overview`
-- [ ] TASK-252 สร้าง GET `/api/v1/analytics/income-expense`
-- [ ] TASK-253 สร้าง GET `/api/v1/analytics/expenses-by-category`
-- [ ] TASK-254 สร้าง GET `/api/v1/analytics/income-by-category`
-- [ ] TASK-255 สร้าง GET `/api/v1/analytics/cash-flow`
-- [ ] TASK-256 สร้าง GET `/api/v1/analytics/trends`
+- [x] TASK-251 สร้าง GET `/api/v1/analytics/overview`
+- [x] TASK-252 สร้าง GET `/api/v1/analytics/income-expense`
+- [x] TASK-253 สร้าง GET `/api/v1/analytics/expenses-by-category`
+- [x] TASK-254 สร้าง GET `/api/v1/analytics/income-by-category`
+- [x] TASK-255 สร้าง GET `/api/v1/analytics/cash-flow`
+- [x] TASK-256 สร้าง GET `/api/v1/analytics/trends`
 
 ## 11.2 Analytics UI
 
-- [ ] TASK-257 สร้าง Analytics Overview
-- [ ] TASK-258 สร้าง Monthly Income Chart
-- [ ] TASK-259 สร้าง Monthly Expense Chart
-- [ ] TASK-260 สร้าง Category Breakdown Chart
-- [ ] TASK-261 สร้าง Cash Flow Chart
-- [ ] TASK-262 สร้าง Trend Comparison
-- [ ] TASK-263 สร้าง Period Selector
-- [ ] TASK-264 สร้าง Category Filter
+- [x] TASK-257 สร้าง Analytics Overview
+- [x] TASK-258 สร้าง Monthly Income Chart
+- [x] TASK-259 สร้าง Monthly Expense Chart
+- [x] TASK-260 สร้าง Category Breakdown Chart
+- [x] TASK-261 สร้าง Cash Flow Chart
+- [x] TASK-262 สร้าง Trend Comparison
+- [x] TASK-263 สร้าง Period Selector
+- [x] TASK-264 สร้าง Category Filter
 
 ## 11.3 Reports
 
-- [ ] TASK-265 ออกแบบ Report Data Structure
-- [ ] TASK-266 สร้าง CSV Export
-- [ ] TASK-267 สร้าง Excel Export (ถ้ารวมใน MVP)
-- [ ] TASK-268 สร้าง PDF Export (ถ้ารวมใน MVP)
-- [ ] TASK-269 สร้าง Report Download UI
+- [x] TASK-265 ออกแบบ Report Data Structure
+- [x] TASK-266 สร้าง CSV Export
+- [ ] TASK-267 สร้าง Excel Export *(Deferred — CSV is MVP per USER-FLOW.md)*
+- [ ] TASK-268 สร้าง PDF Export *(Deferred — Future Enhancement per USER-FLOW.md)*
+- [x] TASK-269 สร้าง Report Download UI
 
 ### Acceptance Criteria
 
-- [ ] Analytics คำนวณจากข้อมูลจริง
-- [ ] Chart แสดงข้อมูลถูกต้อง
-- [ ] เปรียบเทียบช่วงเวลาได้
-- [ ] Filter ตาม Category ได้
-- [ ] Transfer ไม่ถูกนับเป็น Income หรือ Expense
-- [ ] รองรับ Timezone
-- [ ] Export ตรงกับข้อมูลที่แสดงบนหน้าจอ
-- [ ] User Export ได้เฉพาะข้อมูลของตนเอง
+- [x] Analytics คำนวณจากข้อมูลจริง
+- [x] Chart แสดงข้อมูลถูกต้อง
+- [x] เปรียบเทียบช่วงเวลาได้
+- [x] Filter ตาม Category ได้
+- [x] Transfer ไม่ถูกนับเป็น Income หรือ Expense
+- [x] รองรับ Timezone
+- [x] Export ตรงกับข้อมูลที่แสดงบนหน้าจอ
+- [x] User Export ได้เฉพาะข้อมูลของตนเอง
 
 ---
 
